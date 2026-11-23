@@ -97,6 +97,41 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- HOW IT WORKS -->
+  <section id="estimate" style="max-width:1240px;margin:0 auto;padding:96px 24px 24px">
+    <div style="background:#FFFFFF;border:1px solid #DDE3EE;border-radius:24px;padding:48px;display:flex;flex-wrap:wrap;gap:48px">
+      <div style="flex:1 1 400px;min-width:0">
+        <p style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4B5877">Delivery estimator</p>
+        <h2 style="margin:0 0 16px;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-0.03em;font-weight:800;text-transform:uppercase">What will delivery to your home cost?</h2>
+        <p style="margin:0 0 32px;font-size:17px;line-height:1.6;color:#4B5877">Slide to the distance between the seller and your door and pick the vehicle type. You get one fixed price, not a range.</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <label for="e-km" style="font-weight:700;font-size:16px">Distance to your home (km)</label>
+          <output style="font-weight:800;font-size:24px">{{kmLabel}}</output>
+        </div>
+        <input id="e-km" type="range" min="100" max="4000" step="50" value="{{km}}" onChange="{{setKm}}" style="width:100%;height:32px;margin:0 0 24px;accent-color:#0F2557">
+        <p style="margin:0 0 10px;font-weight:700;font-size:16px">Vehicle type</p>
+        <div role="group" aria-label="Vehicle type" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+          <sc-for list="{{estTypes}}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid #0F2557;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-transform:uppercase;letter-spacing:0.03em;background:{{t.bg}};color:{{t.fg}}">{{t.name}}</button>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#4B5877">Sample estimate for the template. Replace with your real pricing.</p>
+      </div>
+      <div style="flex:1 1 340px;min-width:0;background:#0F2557;color:#FFFFFF;border-radius:20px;padding:36px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px;justify-content:center">
+        <div>
+          <p style="margin:0 0 6px;font-size:15px;color:#C5CFE3">Estimated delivery price</p>
+          <p style="margin:0;font-weight:800;font-size:56px;letter-spacing:-0.03em;color:{{accent}}">€{{price}}</p>
+        </div>
+        <div style="height:1px;background:#24407A"></div>
+        <div>
+          <p style="margin:0 0 6px;font-size:15px;color:#C5CFE3">Estimated delivery time</p>
+          <p style="margin:0;font-weight:800;font-size:30px;letter-spacing:-0.02em;text-transform:uppercase">{{days}}</p>
+        </div>
+        <a href="#book" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:{{accent}};color:#0F2557;font-weight:800;font-size:16px;border-radius:10px;text-transform:uppercase;letter-spacing:0.03em">Order now <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
   <section id="how" style="max-width:1240px;margin:0 auto;padding:96px 24px 24px">
     <h2 style="margin:0 0 12px;text-align:center;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-0.03em;font-weight:800;text-transform:uppercase">How it works</h2>
     <p style="margin:0 auto 48px;text-align:center;font-size:18px;color:#4B5877;max-width:560px">Four steps from choosing a vehicle to holding the keys.</p>
@@ -145,41 +180,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- ESTIMATOR -->
-  <section id="estimate" style="max-width:1240px;margin:0 auto;padding:96px 24px 24px">
-    <div style="background:#FFFFFF;border:1px solid #DDE3EE;border-radius:24px;padding:48px;display:flex;flex-wrap:wrap;gap:48px">
-      <div style="flex:1 1 400px;min-width:0">
-        <p style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4B5877">Delivery estimator</p>
-        <h2 style="margin:0 0 16px;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-0.03em;font-weight:800;text-transform:uppercase">What will delivery to your home cost?</h2>
-        <p style="margin:0 0 32px;font-size:17px;line-height:1.6;color:#4B5877">Slide to the distance between the seller and your door and pick the vehicle type. You get one fixed price, not a range.</p>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-          <label for="e-km" style="font-weight:700;font-size:16px">Distance to your home (km)</label>
-          <output style="font-weight:800;font-size:24px">{{kmLabel}}</output>
-        </div>
-        <input id="e-km" type="range" min="100" max="4000" step="50" value="{{km}}" onChange="{{setKm}}" style="width:100%;height:32px;margin:0 0 24px;accent-color:#0F2557">
-        <p style="margin:0 0 10px;font-weight:700;font-size:16px">Vehicle type</p>
-        <div role="group" aria-label="Vehicle type" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
-          <sc-for list="{{estTypes}}" as="t" hint-placeholder-count="4">
-            <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid #0F2557;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-transform:uppercase;letter-spacing:0.03em;background:{{t.bg}};color:{{t.fg}}">{{t.name}}</button>
-          </sc-for>
-        </div>
-        <p style="margin:0;font-size:14px;line-height:1.5;color:#4B5877">Sample estimate for the template. Replace with your real pricing.</p>
-      </div>
-      <div style="flex:1 1 340px;min-width:0;background:#0F2557;color:#FFFFFF;border-radius:20px;padding:36px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px;justify-content:center">
-        <div>
-          <p style="margin:0 0 6px;font-size:15px;color:#C5CFE3">Estimated delivery price</p>
-          <p style="margin:0;font-weight:800;font-size:56px;letter-spacing:-0.03em;color:{{accent}}">€{{price}}</p>
-        </div>
-        <div style="height:1px;background:#24407A"></div>
-        <div>
-          <p style="margin:0 0 6px;font-size:15px;color:#C5CFE3">Estimated delivery time</p>
-          <p style="margin:0;font-weight:800;font-size:30px;letter-spacing:-0.02em;text-transform:uppercase">{{days}}</p>
-        </div>
-        <a href="#book" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:{{accent}};color:#0F2557;font-weight:800;font-size:16px;border-radius:10px;text-transform:uppercase;letter-spacing:0.03em">Order now <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COVERAGE -->
   <section id="coverage" style="max-width:1240px;margin:0 auto;padding:88px 24px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     <div style="flex:1 1 320px;min-width:0">
       <p style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4B5877">Where you can order from</p>

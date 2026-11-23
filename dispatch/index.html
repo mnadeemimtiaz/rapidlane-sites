@@ -88,24 +88,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- USE CASES -->
-  <section id="use-cases" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px">
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">How people use Rapid Lane</p>
-    <h2 style="margin:0 0 56px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Any vehicle, any country, delivered to your door.</h2>
-
-    <sc-for list="{{useCases}}" as="uc" hint-placeholder-count="3">
-      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:64px;flex-direction:{{uc.dir}}">
-        <img src="{{uc.img}}" alt="{{uc.alt}}" style="flex:1 1 380px;min-width:0;height:300px;object-fit:cover;object-position:{{uc.pos}};border-radius:16px;display:block;background:#E6E3D8">
-        <div style="flex:1 1 380px;min-width:0">
-          <p style="margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#4B5565">{{uc.tag}}</p>
-          <h3 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.12;letter-spacing:-0.02em">{{uc.title}}</h3>
-          <p style="margin:0;font-size:17px;line-height:1.6;color:#4B5565">{{uc.text}}</p>
-          
-        </div>
-      </div>
-    </sc-for>
-  </section>
-
-  <!-- ESTIMATOR -->
   <section style="background:#FFFFFF;border-top:1px solid #DAD7CB;border-bottom:1px solid #DAD7CB">
     <div style="max-width:1200px;margin:0 auto;padding:80px 24px;display:flex;flex-wrap:wrap;gap:56px">
       <div style="flex:1 1 440px;min-width:0">
@@ -144,6 +126,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- COVERAGE -->
+  <section id="use-cases" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px">
+    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">How people use Rapid Lane</p>
+    <h2 style="margin:0 0 56px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Any vehicle, any country, delivered to your door.</h2>
+
+    <sc-for list="{{useCases}}" as="uc" hint-placeholder-count="3">
+      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:64px;flex-direction:{{uc.dir}}">
+        <img src="{{uc.img}}" alt="{{uc.alt}}" style="flex:1 1 380px;min-width:0;height:300px;object-fit:cover;object-position:{{uc.pos}};border-radius:16px;display:block;background:#E6E3D8">
+        <div style="flex:1 1 380px;min-width:0">
+          <p style="margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#4B5565">{{uc.tag}}</p>
+          <h3 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.12;letter-spacing:-0.02em">{{uc.title}}</h3>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:#4B5565">{{uc.text}}</p>
+          
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- ESTIMATOR -->
   <section id="coverage" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     <div style="flex:1 1 320px;min-width:0">
       <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">Where you can order from</p>
