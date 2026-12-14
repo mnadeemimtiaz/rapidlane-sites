@@ -908,7 +908,7 @@ DC.mount(Component, 'tpl', 'app');
   var OSRM='https://router.project-osrm.org/route/v1/driving/';
   var SEA={trav:[[53.96,10.87],[54.25,11.35],[54.75,12.45],[54.9,14.2],[54.85,14.95],[55.2,16.6],[55.9,18.4],[56.7,19.9],[57.7,20.5],[58.5,21.0],[59.4,22.0],[59.55,23.0],[59.75,24.0],[60.15,24.95]],
            sto:[[59.35,18.10],[59.3,19.0],[59.5,19.9],[59.7,20.4],[59.95,21.4],[60.15,21.9],[60.44,22.22]]};
-  var CARSVG='<svg viewBox="0 0 44 22" aria-hidden="true"><g fill="#FFC400" stroke="#0B1220" stroke-width="1.2"><rect x="2" y="3" width="24" height="4" rx="2"/><rect x="10" y="9" width="32" height="4" rx="2"/><rect x="4" y="15" width="20" height="4" rx="2"/></g></svg>';
+  var CARSVG='<svg viewBox="0 0 44 10" aria-hidden="true"><rect x="2" y="2" width="40" height="6" rx="3" fill="#FFC400" stroke="#0B1220" stroke-width="1.4"/></svg>';
   var SHIPSVG='<svg viewBox="0 0 80 44" aria-hidden="true"><path d="M6 41q6-4 12 0t12 0 12 0 12 0 12 0" fill="none" stroke="#1D6FD8" stroke-width="2" stroke-linecap="round"/><path d="M4 28h72l-8 10H14z" fill="#FFC400" stroke="#0B1220" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="18" width="50" height="10" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="22" y="10" width="32" height="8" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="38" y="3" width="16" height="7" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="26" y="1" width="8" height="9" rx="1.5" fill="#0B1220"/><g fill="#0B1220"><circle cx="20" cy="23.5" r="1.8"/><circle cx="28" cy="23.5" r="1.8"/><circle cx="36" cy="23.5" r="1.8"/><circle cx="44" cy="23.5" r="1.8"/><circle cx="52" cy="23.5" r="1.8"/><circle cx="58" cy="23.5" r="1.8"/></g></svg>';
   function seaOf(a,b){
     var fa=inFI(a),x=fa?b:a,north=(x.lon>=16.5&&x.lat>=56.5),pts=SEA[north?'sto':'trav'].slice();
@@ -963,15 +963,15 @@ DC.mount(Component, 'tpl', 'app');
         drawIn(l1,900,0);drawIn(l2,900,2300);
         var sp=sl.getElement&&sl.getElement();if(sp&&!reduce){sp.style.opacity=0;sp.style.transition='opacity 900ms ease 600ms';void sp.getBoundingClientRect();sp.style.opacity=1;}
         var t0=performance.now()+600;
-        mover(L1.pts,CARSVG,34,17,4200,tok,t0);
-        mover(sea,SHIPSVG,38,21,9000,tok,t0);
-        mover(L2.pts,CARSVG,34,17,4200,tok,t0);
+        mover(L1.pts,CARSVG,34,8,4200,tok,t0);
+        mover(sea,CARSVG,34,8,9000,tok,t0);
+        mover(L2.pts,CARSVG,34,8,4200,tok,t0);
         if(L1.km!==null&&L2.km!==null)km=L1.km+L2.km+plen(sea);
       }else{
         halo(L1.pts);var ln=stroke(L1.pts,'#0B1220',3);
         marker(a,true);marker(b,false);all=L1.pts;
         drawIn(ln,3000,0);
-        mover(L1.pts,CARSVG,34,17,Math.max(5000,Math.min(9000,L1.pts.length*30)),tok,performance.now()+600);
+        mover(L1.pts,CARSVG,34,8,Math.max(5000,Math.min(9000,L1.pts.length*30)),tok,performance.now()+600);
         if(L1.km!==null)km=L1.km;
       }
       routePts=all;
