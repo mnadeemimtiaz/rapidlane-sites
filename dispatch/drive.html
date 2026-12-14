@@ -65,11 +65,12 @@ section.blk{padding:72px 0 8px}
 .ftr .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>.sitefoot{margin-top:auto}.sitefoot a{color:inherit;text-decoration:none}.sitefoot a:hover{color:#FFC400}</style>
 </head>
 <body>
 <header class="hdr"><div class="wrap">
   <a href="index.html" aria-label="Rapid Lane home"><img src="assets/rapidlane-logo-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:41px;width:auto"></a>
-  <nav aria-label="Main"><a class="nl" href="index.html#use-cases">Order a vehicle</a><a class="nl" href="drive.html" style="background:#FFC400">Drive for us</a><a class="nl" href="index.html#about">About</a><a class="nl" href="login.html">Log in</a><a class="nl cta" href="#apply">Apply now</a></nav>
+  <nav aria-label="Main"><a class="nl" href="index.html#use-cases">Order a vehicle</a><a class="nl" href="drive.html" style="background:#FFC400">Drive for us</a><a class="nl" href="index.html#about">About</a><a class="nl" href="login.html">Log in</a><a class="nl cta" href="index.html#order">Get a quote</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -120,7 +121,32 @@ section.blk{padding:72px 0 8px}
   </div>
 </div></section>
 
-<footer class="ftr"><div class="wrap"><span>&copy; 2026 Rapid Lane Oy. All rights reserved.</span><span><a href="index.html">Back to rapidlane.com</a></span></div></footer>
+<footer class="sitefoot" style="background:#0B1220;color:#C3CAD6">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 24px 32px">
+      <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+        <div style="flex:1 1 260px;min-width:0">
+          <div style="margin-bottom:14px"><img src="assets/rapidlane-logo-light-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:34px;width:auto"></div>
+          <p style="margin:0;font-size:15px;line-height:1.6">Rapid Lane Oy<br>Mannerheimintie 12, 00100 Helsinki, Finland<br>VAT FI00000000</p>
+        </div>
+        <div style="flex:0 1 160px">
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Customers</h4>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="index.html#use-cases">Order a vehicle</a><br><a href="index.html#coverage">Where we deliver</a><br><a href="login.html">Log in</a></p>
+        </div>
+        <div style="flex:0 1 160px">
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Drivers</h4>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="drive.html">Become a driving partner</a><br><a href="drive.html#steps">How it works</a><br><a href="drive.html#apply">Apply now</a></p>
+        </div>
+        <div style="flex:0 1 160px">
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Company</h4>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="index.html#about">About</a><br><a href="index.html#contact">Contact</a><br><a href="index.html#customers">Our customers</a></p>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding-top:24px;border-top:1px solid #2A3548;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">
+        <span>© 2026 Rapid Lane Oy. All rights reserved.</span>
+        <span style="display:flex;gap:20px"><a href="index.html">Privacy</a><a href="index.html">Terms</a><a href="index.html">Cookies</a></span>
+      </div>
+    </div>
+  </footer>
 
 <script>
 (function(){
@@ -166,7 +192,7 @@ section.blk{padding:72px 0 8px}
     document.getElementById('bar').style.width='100%';
     document.getElementById('qn').textContent='';
     document.getElementById('nav').style.display='none';
-    stage.innerHTML='<div class="done"><h3>Thank you, '+esc(ans.name.split(' ')[0])+'!</h3><p>We have received your application. A member of our driver team will contact you within a few days with the next steps.</p><a class="btn y" href="index.html">Back to the website</a></div>';
+    stage.innerHTML='<div class="done"><h3>Thank you, '+esc(ans.name.split(' ')[0])+'!</h3><p>We have received your application. A member of our driver team will contact you within a few days with the next steps.</p><a class="btn y" href="index.html">Back to home</a></div>';
     try{console.log('Driver application (demo, not sent):',ans);}catch(e){}
   }
   document.getElementById('bk').addEventListener('click',function(){go(-1);});
