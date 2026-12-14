@@ -76,7 +76,7 @@
         var html = render(ast, [inst.renderVals()], ctx);
         handlers = ctx.h;
         if (first) { app.innerHTML = html; first = false; }
-        else window.morphdom(app, '<div id="' + appId + '">' + html + '</div>', { childrenOnly: true, onBeforeElUpdate: function (from) { if (from.hasAttribute && from.hasAttribute('data-keep')) return false; if (/^(INPUT|SELECT|TEXTAREA)$/.test(from.tagName) && !from.hasAttribute('data-dc-change') && !from.hasAttribute('data-dc-input')) return false; } });
+        else window.morphdom(app, '<div id="' + appId + '">' + html + '</div>', { childrenOnly: true, onBeforeElUpdated: function (from) { if (from.hasAttribute && from.hasAttribute('data-keep')) return false; if (/^(INPUT|SELECT|TEXTAREA)$/.test(from.tagName) && !from.hasAttribute('data-dc-change') && !from.hasAttribute('data-dc-input')) return false; } });
       }
       inst._render = draw;
       app.addEventListener('click', function (e) {
