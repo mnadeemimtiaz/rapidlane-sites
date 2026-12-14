@@ -19,6 +19,38 @@ html{scroll-behavior:smooth}
 a{color:inherit;text-decoration:none}
 a:hover{color:inherit;text-decoration:underline}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+
+.rl-prom2{position:relative;background:#0B1220;color:#fff;overflow:hidden;margin-top:48px}
+.rl-prom2:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 0,rgba(255,196,0,.16),transparent 70%),radial-gradient(500px 300px at 90% 100%,rgba(255,196,0,.1),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 44px)}
+.rl-pw2{position:relative;max-width:1120px;margin:0 auto;padding:84px 24px 96px;text-align:center}
+.rl-pw2 h2{margin:0 0 8px;font:700 clamp(30px,4vw,44px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;color:#fff}
+.rl-ps{margin:0 0 54px;color:#B8C1D1;font-size:17px}
+.rl-road{position:absolute;left:0;right:0;top:50%;width:100%;height:120px;margin-top:-10px;pointer-events:none}
+.rl-pg2{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rl-pc2{position:relative;text-align:left;border-radius:22px;padding:30px 24px 26px;background:linear-gradient(165deg,#16233D,#0F1A30);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.rl-pc2:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px #FFC400,0 24px 50px rgba(0,0,0,.45),0 0 40px rgba(255,196,0,.18)}
+.rl-pn{position:absolute;right:14px;top:6px;font:800 72px/1 'Bricolage Grotesque',sans-serif;color:rgba(255,255,255,.06)}
+.rl-pi{width:68px;height:68px;border-radius:20px;background:#FFC400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(255,196,0,.35);transform:rotate(-6deg);transition:transform .25s}
+.rl-pc2:hover .rl-pi{transform:rotate(0) scale(1.06)}
+.rl-pc2 h3{margin:22px 0 6px;font:700 20px 'Bricolage Grotesque',sans-serif;color:#fff}
+.rl-pc2 p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#B8C1D1}
+.rl-pc2 em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;color:#FFC400;border:1px solid rgba(255,196,0,.45);border-radius:99px;padding:4px 12px}
+@media(max-width:900px){.rl-pg2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.rl-pg2{grid-template-columns:1fr}}
+/* contact */
+.rl-ct{position:relative;overflow:hidden;border-radius:24px;padding:34px 30px 30px;background:#fff;box-shadow:inset 0 0 0 1px #DAD7CB;transition:transform .25s,box-shadow .25s}
+.rl-ct:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px #FFC400,0 20px 40px rgba(11,18,32,.12)}
+.rl-ct:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:#FFC400}
+.rl-ct.dk{background:linear-gradient(165deg,#16233D,#0B1220);color:#fff;box-shadow:none}
+.rl-cav{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 22px 'Bricolage Grotesque',sans-serif;background:#0B1220;color:#FFC400;box-shadow:0 0 0 4px #FFF3C2;margin-bottom:16px}
+.rl-ct.dk .rl-cav{background:#FFC400;color:#0B1220;box-shadow:0 0 0 4px rgba(255,196,0,.25)}
+.rl-ctag{display:inline-block;font-size:13px;font-weight:700;background:#FFF3C2;color:#0B1220;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.rl-ct.dk .rl-ctag{background:rgba(255,196,0,.18);color:#FFC400}
+.rl-ct h3{margin:0 0 16px;font:700 26px 'Bricolage Grotesque',sans-serif}
+.rl-cr{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;color:#2B3546;word-break:break-word}
+.rl-ct.dk .rl-cr{color:#D5DBE6}
+.rl-cr svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;background:#F3F1E8;stroke:#0B1220}
+.rl-ct.dk .rl-cr svg{background:rgba(255,196,0,.15);stroke:#FFC400}
 </style>
 <style>
 .rl-dd{position:relative;width:100%}
@@ -345,7 +377,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-mtrack li.dark img{height:42px}
 .rl-mtrack li span{color:#2A3548}
 .rl-mtrack li.dark span{color:#fff}
-.rl-chat{position:fixed;right:22px;bottom:22px;z-index:60;font-family:'Figtree',sans-serif}
+.rl-chat{animation:rlbob 3.2s ease-in-out infinite;position:fixed;right:22px;bottom:22px;z-index:60;font-family:'Figtree',sans-serif}
 .rl-chat-b{width:60px;height:60px;border-radius:50%;border:0;background:#0B1220;color:#FFC400;cursor:pointer;box-shadow:0 10px 28px rgba(11,18,32,.35);display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .rl-chat-b:hover{transform:scale(1.06);background:#FFC400;color:#0B1220}
 .rl-chat-p{position:absolute;right:0;bottom:74px;width:310px;max-width:calc(100vw - 44px);background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(11,18,32,.3);overflow:hidden;display:none}
@@ -357,6 +389,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-chat-m{padding:22px 18px;color:#0B1220}
 .rl-chat-m b{display:block;font:700 20px 'Bricolage Grotesque',sans-serif;margin-bottom:6px}
 .rl-chat-m p{margin:0;color:#4B5565;font-size:15px;line-height:1.5}
+@keyframes rlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rl-chat.open{animation:none}
+.rl-chat-b{position:relative}
+.rl-chat-b:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#9AA3B2;border:2px solid #fff}
+.rl-chat-s{position:absolute;right:72px;bottom:14px;white-space:nowrap;background:#fff;color:#0B1220;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;box-shadow:0 6px 18px rgba(11,18,32,.2)}
+.rl-chat.open .rl-chat-s{display:none}
+.rl-chat-h i{background:#9AA3B2!important}
 .rl-chat-t{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:#FFC400;font-weight:700;font-size:13px}
 </style>
 </head>
@@ -388,7 +427,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
     <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
       <a href="#top" aria-label="Rapid Lane home" style="display:flex;align-items:center"><img src="assets/rapidlane-logo-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:41px;width:auto"></a>
       <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-weight:500;font-size:16px">
-        <a href="#use-cases" class="rl-nl">Order a vehicle</a>
+        <a href="#order" class="rl-nl">Order a vehicle</a>
         <a href="drive.html" class="rl-nl">Drive for us</a>
         <a href="#about" class="rl-nl">About</a>
         <a href="login.html" class="rl-nl">Log in</a>
@@ -474,46 +513,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
   <section style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
     <h2 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What customers say</h2>
-    <p style="margin:0 0 40px;font-size:18px;color:#4B5565">Sample reviews for this template. Replace them with real customer feedback before launch.</p>
+    <p style="margin:0 0 40px;font-size:18px;color:#4B5565">Sample reviews with placeholder photos.</p>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
       <sc-for list="{{quotes}}" as="q" hint-placeholder-count="3">
         <figure style="flex:1 1 300px;min-width:0;margin:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
-          <blockquote style="margin:0;font-size:18px;line-height:1.55">{{q.text}}</blockquote>
+          <div aria-hidden="true" style="color:#FFC400;font-size:20px;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;font-size:18px;line-height:1.55">{{q.text}}</blockquote>
           <figcaption style="display:flex;align-items:center;gap:14px">
-            <div style="width:52px;height:52px;border-radius:50%;background:repeating-linear-gradient(135deg,#E6E3D8 0px,#E6E3D8 8px,#EEEBE1 8px,#EEEBE1 16px);border:1px solid #DAD7CB;flex:none"></div>
+            <img src="{{q.img}}" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #FFC400">
             <div style="font-size:15px;line-height:1.4"><strong>{{q.name}}</strong><br><span style="color:#4B5565">{{q.role}}</span></div>
           </figcaption>
         </figure>
       </sc-for>
     </div>
   </section>
-  <section class="rl-prom" aria-labelledby="rl-pt">
-    <div class="rl-pw">
-      <h2 id="rl-pt">Promises we keep</h2>
-      <div class="rl-pg"><div class="rl-pc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6zM12 15v2"/></svg><h3>Fixed price upfront</h3><p>No extra fees on the way.</p></div><div class="rl-pc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg><h3>Know where your car is</h3><p>Live location and photos on your phone.</p></div><div class="rl-pc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><h3>Insured door to door</h3><p>Covered from pickup to handover.</p></div><div class="rl-pc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg><h3>Europe and back</h3><p>Nordics and Central Europe.</p></div></div>
-    </div>
+<section class="rl-prom2" aria-labelledby="rl-pt">
+    <div class="rl-pw2"><h2 id="rl-pt">Promises we keep</h2><p class="rl-ps">Four things you can count on, on every delivery.</p><svg class="rl-road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 10 300 110 520 60 S900 10 1200 60" fill="none" stroke="#FFC400" stroke-width="3" stroke-dasharray="3 16" stroke-linecap="round" opacity=".55"/></svg>
+      <div class="rl-pg2"><div class="rl-pc2"><span class="rl-pn">01</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6zM12 15v2"/></svg></div><h3>Fixed price upfront</h3><p>No extra fees on the way.</p><em>€ locked in</em></div><div class="rl-pc2"><span class="rl-pn">02</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg></div><h3>Know where your car is</h3><p>Live location and photos on your phone.</p><em>Live tracking</em></div><div class="rl-pc2"><span class="rl-pn">03</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg></div><h3>Insured door to door</h3><p>Covered from pickup to handover.</p><em>Fully covered</em></div><div class="rl-pc2"><span class="rl-pn">04</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg></div><h3>Europe and back</h3><p>Nordics and Central Europe.</p><em>30+ countries</em></div></div></div>
   </section>
 
   <!-- USE CASES -->
   
 
   <!-- COVERAGE -->
-  <section id="use-cases" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px">
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">How people use Rapid Lane</p>
-    <h2 style="margin:0 0 56px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Any vehicle, any country, delivered to your door.</h2>
 
-    <sc-for list="{{useCases}}" as="uc" hint-placeholder-count="3">
-      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:64px;flex-direction:{{uc.dir}}">
-        <img src="{{uc.img}}" alt="{{uc.alt}}" style="flex:1 1 380px;min-width:0;height:300px;object-fit:cover;object-position:{{uc.pos}};border-radius:16px;display:block;background:#E6E3D8">
-        <div style="flex:1 1 380px;min-width:0">
-          <p style="margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">{{uc.tag}}</p>
-          <h3 style="margin:0 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;line-height:1.12;letter-spacing:-0.02em">{{uc.title}}</h3>
-          <p style="margin:0;font-size:17px;line-height:1.6;color:#4B5565">{{uc.text}}</p>
-          
-        </div>
-      </div>
-    </sc-for>
-  </section>
 
   <!-- ESTIMATOR -->
   
@@ -590,26 +612,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
       <ol class="rl-drv-s" aria-label="How to start"><li><b>1</b><span>Answer a few questions</span></li><li><b>2</b><span>Set up your business and insurance</span></li><li><b>3</b><span>Get your trade plates</span></li><li><b>4</b><span>Pick your first gig</span></li></ol>
     </div>
   </section>
-  <section id="contact" style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
-    <h2 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Talk to a person</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:24px">
-      <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Partnerships</p>
-        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Maria Koskinen</h3>
-        <p style="margin:0;font-size:16px;line-height:1.8;color:#4B5565">+358 40 123 4567<br>maria.koskinen@rapidlane.example<br>linkedin.com/in/maria-koskinen</p>
-      </div>
-      <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Sales</p>
-        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Jonas Weber</h3>
-        <p style="margin:0;font-size:16px;line-height:1.8;color:#4B5565">+49 30 5555 0198<br>jonas.weber@rapidlane.example<br>linkedin.com/in/jonas-weber</p>
-      </div>
-      <div style="flex:1 1 280px;min-width:0;background:#0B1220;color:#FFFFFF;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#C3CAD6">Existing customers</p>
-        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Support</h3>
-        <p style="margin:0;font-size:16px;line-height:1.8;color:#C3CAD6">+358 9 000 0000<br>support@rapidlane.example<br>Mon to Fri, 8:00 to 18:00 EET</p>
-      </div>
-    </div>
-  </section>
+<section id="contact" style="max-width:1200px;margin:0 auto;padding:88px 24px 56px"><p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#4B5565">We pick up the phone</p><h2 style="margin:0 0 36px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Talk to a person</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px"><div class="rl-ct "><div class="rl-cav">MK</div><span class="rl-ctag">Partnerships</span><h3>Maria Koskinen</h3><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>+358 40 123 4567</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>maria.koskinen@rapidlane.example</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v10M6 5.500v.01M11 19v-6a3 3 0 016 0v6M11 12v7"/></svg><span>linkedin.com/in/maria-koskinen</span></div></div><div class="rl-ct "><div class="rl-cav">JW</div><span class="rl-ctag">Sales</span><h3>Jonas Weber</h3><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>+49 30 5555 0198</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>jonas.weber@rapidlane.example</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v10M6 5.500v.01M11 19v-6a3 3 0 016 0v6M11 12v7"/></svg><span>linkedin.com/in/jonas-weber</span></div></div><div class="rl-ct dk"><div class="rl-cav">RL</div><span class="rl-ctag">Existing customers</span><h3>Support</h3><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>+358 9 000 0000</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>support@rapidlane.example</span></div><div class="rl-cr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon to Fri, 8:00 to 18:00 EET</span></div></div></div></section>
 
   <!-- CLOSING CTA -->
   
@@ -624,7 +627,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Customers</h4>
-          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#use-cases">Order a vehicle</a><br><a href="#coverage">Where we deliver</a><br><a href="login.html">Log in</a></p>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#order">Order a vehicle</a><br><a href="#coverage">Where we deliver</a><br><a href="login.html">Log in</a></p>
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Drivers</h4>
@@ -681,9 +684,9 @@ class Component extends DCLogic {
     features.forEach((f, i) => { f.isOrder = i === 0; f.isTrack = i === 1; f.isDoc = i === 2; });
 
     const quotes = [
-      { text: 'I ordered on Monday and the car was parked outside my house by Thursday. No paperwork stress.', name: 'Anna Virtanen', role: 'Helsinki, Finland' },
-      { text: 'Fixed price, live tracking and a driver who called ahead. Exactly what I wanted.', name: 'Lukas Meyer', role: 'Stockholm, Sweden' },
-      { text: 'Buying abroad felt risky until Rapid Lane handled the whole delivery.', name: 'Sofia Almeida', role: 'Tallinn, Estonia' }
+      { text: 'I ordered on Monday and the car was parked outside my house by Thursday. No paperwork stress.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23FFE08A%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%230B1220%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Anna Virtanen', role: 'Helsinki, Finland' },
+      { text: 'Fixed price, live tracking and a driver who called ahead. Exactly what I wanted.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23BFD3F2%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%232D4A8A%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%23222222%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Lukas Meyer', role: 'Stockholm, Sweden' },
+      { text: 'Buying abroad felt risky until Rapid Lane handled the whole delivery.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23F5C6B0%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%23B5470F%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23C98F66%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23C98F66%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Sofia Almeida', role: 'Tallinn, Estonia' }
     ];
 
     const cases = [
@@ -1098,9 +1101,10 @@ DC.mount(Component, 'tpl', 'app');
 </script>
 <div class="rl-chat" id="rl-chat">
   <div class="rl-chat-p" role="dialog" aria-label="Chat with our agent">
-    <div class="rl-chat-h"><span><i></i>Rapid Lane agent</span><button type="button" id="rl-chat-x" aria-label="Close chat">&times;</button></div>
-    <div class="rl-chat-m"><b>Connect to our agent</b><p>Live chat with our delivery team is on its way. For now, please use the contact details below.</p><span class="rl-chat-t">Coming soon</span></div>
+    <div class="rl-chat-h"><span><i></i>Agent offline</span><button type="button" id="rl-chat-x" aria-label="Close chat">&times;</button></div>
+    <div class="rl-chat-m"><b>Connect to our agent</b><p>Live chat with our delivery team is on its way. For now, please use the contact details below.</p><span class="rl-chat-t">Agent offline · Coming soon</span></div>
   </div>
+  <span class="rl-chat-s">Agent offline</span>
   <button type="button" class="rl-chat-b" id="rl-chat-b" aria-label="Chat with our agent"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.500l1.400-4.600A8 8 0 1 1 21 12z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01" stroke-width="2.600"/></svg></button>
 </div>
 <script>(function(){var c=document.getElementById('rl-chat');document.getElementById('rl-chat-b').addEventListener('click',function(){c.classList.toggle('open');});document.getElementById('rl-chat-x').addEventListener('click',function(){c.classList.remove('open');});})();</script>
