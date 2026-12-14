@@ -15,7 +15,6 @@
 body{margin:0;background:#F6F5F0;color:#0B1220;font-family:'Inter',system-ui,sans-serif}
 html{scroll-behavior:smooth}
 a{color:inherit;text-decoration:none}
-.rl-hero{background:linear-gradient(90deg,rgba(11,18,32,.7) 0%,rgba(11,18,32,.28) 52%,rgba(11,18,32,0) 100%),url(assets/sedan-black.jpg) center bottom/cover no-repeat #0B1220}
 a:hover{color:inherit;text-decoration:underline}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 </style>
@@ -70,6 +69,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-bar[data-tab="q"] .rl-f:not([data-tabs~="q"]){display:none!important}
 .rl-bar[data-tab="o"] .rl-f:not([data-tabs~="o"]){display:none!important}
 </style>
+<style>
+.rl-nl{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:10px;text-decoration:none!important;transition:background .15s}
+.rl-nl:hover,.rl-nl:focus-visible{background:#FFC400;color:#0B1220;text-decoration:none!important}
+.rl-nl-cta{margin-left:8px;padding:0 20px!important}
+.rl-nl-cta:hover{background:#0B1220!important;color:#FFC400!important}
+.rl-hero{position:relative;overflow:hidden;color:#fff;background:#0B1220;height:clamp(340px,50vh,440px)}
+.rl-slides,.rl-slide{position:absolute;inset:0}
+.rl-slide{background-size:cover;background-repeat:no-repeat;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.rl-slide.on{opacity:1;visibility:visible}
+.rl-slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.5) 45%,rgba(11,18,32,.05) 100%)}
+.rl-slide-in{position:relative;max-width:1200px;margin:0 auto;padding:0 72px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-bottom:50px}
+.rl-slide-in>*{max-width:560px}
+.rl-eb{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFC400}
+.rl-h{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.03em}
+.rl-sub{margin:14px 0 0;font-size:18px;line-height:1.45;color:#DCE1EA}
+.rl-cta{align-self:flex-start;margin-top:22px;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:10px;background:#FFC400;color:#0B1220;font-weight:700;text-decoration:none!important}
+.rl-cta:hover{background:#FFD43B;color:#0B1220}
+.rl-badge{position:absolute;right:max(8%,110px);top:50%;transform:translateY(-62%) rotate(-8deg);width:128px;height:128px;border-radius:50%;background:#FFC400;color:#0B1220;display:flex;align-items:center;justify-content:center;font:700 40px 'Space Grotesk',sans-serif;box-shadow:0 0 0 6px rgba(255,196,0,.28)}
+.rl-arr{position:absolute;top:50%;transform:translateY(-70%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,18,32,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 0 4px}
+.rl-arr:hover{background:#FFC400;color:#0B1220}
+.rl-prev{left:16px}.rl-next{right:16px}
+.rl-dots{position:absolute;left:0;right:0;bottom:66px;z-index:3;display:flex;justify-content:center;gap:10px}
+.rl-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.rl-dot.on{background:#FFC400;border-color:#FFC400}
+.rl-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:56px;display:block;z-index:2}
+@media(max-width:700px){.rl-slide-in{padding:0 22px 50px}.rl-arr{display:none}.rl-badge{display:none}.rl-sub{font-size:16px}.rl-dots{justify-content:flex-start;padding-left:22px;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.rl-slide{transition:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -96,52 +123,82 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   <header style="background:#F6F5F0;border-bottom:1px solid #DAD7CB">
     <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
       <a href="#top" aria-label="Rapid Lane home" style="display:flex;align-items:center"><img src="assets/rapidlane-logo-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:41px;width:auto"></a>
-      <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-weight:500;font-size:16px">
-        <a href="#use-cases" style="padding:10px 0">Order a vehicle</a>
-        <a href="#drivers" style="padding:10px 0">Drive for us</a>
-        <a href="#about" style="padding:10px 0">About</a>
-        <a href="#login" style="padding:10px 0">Log in</a>
-        <a href="#order" style="background:{{accent}};color:#0B1220;font-weight:700;padding:12px 20px;border-radius:10px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Get a quote</a>
+      <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-weight:500;font-size:16px">
+        <a href="#use-cases" class="rl-nl">Order a vehicle</a>
+        <a href="#drivers" class="rl-nl">Drive for us</a>
+        <a href="#about" class="rl-nl">About</a>
+        <a href="#login" class="rl-nl">Log in</a>
+        <a href="#order" class="rl-nl rl-nl-cta" style="background:{{accent}};color:#0B1220;font-weight:700;padding:12px 20px;border-radius:10px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Get a quote</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section id="top" class="rl-hero" style="position:relative;overflow:hidden;color:#FFFFFF">
-    <div style="max-width:1200px;margin:0 auto;padding:72px 24px 140px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;position:relative">
-      <div style="flex:1 1 480px;min-width:0;max-width:640px">
-        <p style="margin:0 0 20px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{accent}}">Vehicle delivery across Europe</p>
-        <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-0.03em">Order a vehicle. We bring it home.</h1>
-        <p style="margin:24px 0 0;font-size:19px;line-height:1.55;color:#C3CAD6;max-width:520px">Rapid Lane lets you order a vehicle from anywhere in Europe and have it delivered to your home. One order, one fixed price, one driver from the seller’s gate to your driveway.</p>
-        <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:28px">
-          <div style="flex:1 1 140px;min-width:140px">
-            <div style="width:28px;height:4px;background:{{accent}};border-radius:2px"></div>
-            <h2 style="margin:12px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:20px">Fast</h2>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:#C3CAD6">Door to door in days, not weeks.</p>
-          </div>
-          <div style="flex:1 1 140px;min-width:140px">
-            <div style="width:28px;height:4px;background:{{accent}};border-radius:2px"></div>
-            <h2 style="margin:12px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:20px">Effortless</h2>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:#C3CAD6">Order online. We handle the rest.</p>
-          </div>
-          <div style="flex:1 1 140px;min-width:140px">
-            <div style="width:28px;height:4px;background:{{accent}};border-radius:2px"></div>
-            <h2 style="margin:12px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:20px">Certain</h2>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:#C3CAD6">Fixed price and live tracking.</p>
-          </div>
+  <!-- HERO CAROUSEL -->
+  <section id="top" class="rl-hero" data-keep aria-roledescription="carousel" aria-label="Rapid Lane highlights">
+    <div class="rl-slides">
+      <div class="rl-slide on" role="group" aria-roledescription="slide" aria-label="1 of 5" style="background-image:url(assets/sedan-black.jpg);background-position:center 70%">
+        <div class="rl-slide-in">
+          <p class="rl-eb">Vehicle delivery across Europe</p>
+          <h1 class="rl-h">Order a vehicle. We bring it home.</h1>
+          <p class="rl-sub">One order, one fixed price, delivered to your door.</p>
+          <a href="#order" class="rl-cta">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
+        
       </div>
-
-          </div>
-
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;display:block">
+      <div class="rl-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" style="background-image:url(assets/truck-cars.jpg);background-position:center">
+        <div class="rl-slide-in">
+          <p class="rl-eb">From anywhere in Europe</p>
+          <h1 class="rl-h">Your next car, door to door.</h1>
+          <p class="rl-sub">Collected from the seller, delivered to your driveway.</p>
+          <a href="#order" class="rl-cta">Get a quote <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        
+      </div>
+      <div class="rl-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" style="background-image:url(assets/loading.jpg);background-position:center 60%">
+        <div class="rl-slide-in">
+          <p class="rl-eb">Careful handling</p>
+          <h1 class="rl-h">Insured and tracked all the way.</h1>
+          <p class="rl-sub">Follow your vehicle live. No hidden costs.</p>
+          <a href="#order" class="rl-cta">Get a quote <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        
+      </div>
+      <div class="rl-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" style="background-image:url(assets/flatbed.jpg);background-position:center 65%">
+        <div class="rl-slide-in">
+          <p class="rl-eb">Fast and certain</p>
+          <h1 class="rl-h">Delivered in days, not weeks.</h1>
+          <p class="rl-sub">Most European routes take 3 to 7 days.</p>
+          <a href="#order" class="rl-cta">Get a quote <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        
+      </div>
+      <div class="rl-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" style="background-image:url(assets/xmas.jpg);background-position:center">
+        <div class="rl-slide-in">
+          <p class="rl-eb">Christmas offer</p>
+          <h1 class="rl-h">15% off your delivery this December.</h1>
+          <p class="rl-sub">Order before 24 December and use code XMAS15.</p>
+          <a href="#order" class="rl-cta">Claim the offer <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <span class="rl-badge" aria-hidden="true">-15%</span>
+      </div>
+    </div>
+    <button type="button" class="rl-arr rl-prev" aria-label="Previous slide">&#8249;</button>
+    <button type="button" class="rl-arr rl-next" aria-label="Next slide">&#8250;</button>
+    <div class="rl-dots" role="tablist" aria-label="Choose slide">
+      <button type="button" role="tab" class="rl-dot on" aria-label="Slide 1" aria-selected="true"></button>
+      <button type="button" role="tab" class="rl-dot" aria-label="Slide 2" aria-selected="false"></button>
+      <button type="button" role="tab" class="rl-dot" aria-label="Slide 3" aria-selected="false"></button>
+      <button type="button" role="tab" class="rl-dot" aria-label="Slide 4" aria-selected="false"></button>
+      <button type="button" role="tab" class="rl-dot" aria-label="Slide 5" aria-selected="false"></button>
+    </div>
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" class="rl-wave">
       <path d="M0 120V70C240 20 520 20 760 55C1000 90 1220 80 1440 30V120Z" fill="#F6F5F0"/>
       <path d="M0 62C240 12 520 12 760 47C1000 82 1220 72 1440 22" fill="none" stroke="#FFC400" stroke-width="4" stroke-dasharray="26 22"/>
     </svg>
   </section>
 
   <!-- ORDER BAR -->
-  <section id="order" data-keep style="position:relative;z-index:2;max-width:1200px;margin:-76px auto 56px;padding:0 24px">
+  <section id="order" data-keep style="position:relative;z-index:2;max-width:1200px;margin:-44px auto 48px;padding:0 24px">
     <div style="display:inline-flex;flex-wrap:wrap;align-items:stretch;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 8px 24px rgba(11,18,32,0.10);position:relative;margin-bottom:-1px">
       <div style="padding:14px 24px;display:flex;flex-direction:column;justify-content:center;border-left:6px solid {{accent}}">
         <span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">Delivery from</span>
@@ -582,6 +639,24 @@ DC.mount(Component, 'tpl', 'app');
   function tab(t){bar.setAttribute('data-tab',t);bar.querySelectorAll('.rl-tab').forEach(function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});}
   bar.querySelector('.rl-tabs').addEventListener('click',function(e){var b=e.target.closest('.rl-tab');if(b)tab(b.getAttribute('data-tab'));});
   document.addEventListener('click',function(e){var a=e.target.closest('a[href="#order"]');if(a){var t=a.hasAttribute('data-order')?'o':'q';tab(t);}});
+})();
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('top');if(!hero)return;
+  var sl=[].slice.call(hero.querySelectorAll('.rl-slide')),dots=[].slice.call(hero.querySelectorAll('.rl-dot')),i=0,t=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i);e.setAttribute('aria-hidden',String(k!==i));});dots.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-selected',String(k===i));});}
+  function play(){if(reduce)return;stop();t=setInterval(function(){go(i+1);},6000);}
+  function stop(){if(t){clearInterval(t);t=null;}}
+  hero.querySelector('.rl-prev').onclick=function(){go(i-1);play();};
+  hero.querySelector('.rl-next').onclick=function(){go(i+1);play();};
+  dots.forEach(function(d,k){d.onclick=function(){go(k);play();};});
+  hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',play);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',play);
+  hero.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i-1);}if(e.key==='ArrowRight'){go(i+1);}});
+  var x0=null;hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play();}x0=null;});
+  go(0);play();
 })();
 </script>
 </body>
