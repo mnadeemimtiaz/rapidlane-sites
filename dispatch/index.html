@@ -12,9 +12,9 @@
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F5F0;color:#0B1220;font-family:'Inter',system-ui,sans-serif}
+body{margin:0;background:#F6F5F0;color:#0B1220;font-family:'Figtree',system-ui,sans-serif}
 html{scroll-behavior:smooth}
 a{color:inherit;text-decoration:none}
 a:hover{color:inherit;text-decoration:underline}
@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 #rl-map-modal.on{display:flex}
 #rl-map-modal .rl-pan{background:#FFFFFF;color:#0B1220;border-radius:16px;width:100%;max-width:760px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 #rl-map-modal .rl-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #E5E7EB}
-#rl-map-modal h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px}
+#rl-map-modal h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
 #rl-map-modal .rl-x{border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#0B1220;padding:4px 8px}
 #rl-map-modal .rl-bd{padding:16px 20px 20px}
 #rl-map-modal .rl-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 #rl-map-modal .rl-note{margin:10px 0 0;font-size:12px;color:#6B7280}
 </style>
 <style>
-.rl-tab{height:44px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#FFFFFF;font:600 15px 'Space Grotesk',sans-serif;letter-spacing:.02em;cursor:pointer}
+.rl-tab{height:44px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#FFFFFF;font:600 15px 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;cursor:pointer}
 .rl-tab:hover{border-color:#FFC400}
 .rl-tab.on{background:#FFC400;border-color:#FFC400;color:#0B1220}
 .rl-bar[data-tab="q"] .rl-f:not([data-tabs~="q"]){display:none!important}
@@ -83,12 +83,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.5) 45%,rgba(11,18,32,.05) 100%)}
 .rl-slide-in{position:relative;max-width:1200px;margin:0 auto;padding:0 72px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-bottom:50px}
 .rl-slide-in>*{max-width:560px}
-.rl-eb{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFC400}
-.rl-h{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.03em}
+.rl-eb{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:0;color:#FFC400}
+.rl-h{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.03em}
 .rl-sub{margin:14px 0 0;font-size:18px;line-height:1.45;color:#DCE1EA}
 .rl-cta{align-self:flex-start;margin-top:22px;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:10px;background:#FFC400;color:#0B1220;font-weight:700;text-decoration:none!important}
 .rl-cta:hover{background:#FFD43B;color:#0B1220}
-.rl-badge{position:absolute;right:max(8%,110px);top:50%;transform:translateY(-62%) rotate(-8deg);width:128px;height:128px;border-radius:50%;background:#FFC400;color:#0B1220;display:flex;align-items:center;justify-content:center;font:700 40px 'Space Grotesk',sans-serif;box-shadow:0 0 0 6px rgba(255,196,0,.28)}
+.rl-badge{position:absolute;right:max(8%,110px);top:50%;transform:translateY(-62%) rotate(-8deg);width:128px;height:128px;border-radius:50%;background:#FFC400;color:#0B1220;display:flex;align-items:center;justify-content:center;font:700 40px 'Bricolage Grotesque',sans-serif;box-shadow:0 0 0 6px rgba(255,196,0,.28)}
 .rl-arr{position:absolute;top:50%;transform:translateY(-70%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,18,32,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 0 4px}
 .rl-arr:hover{background:#FFC400;color:#0B1220}
 .rl-prev{left:16px}.rl-next{right:16px}
@@ -102,20 +102,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 <style>
 .rl-chip{display:inline-flex;align-items:stretch;height:46px;width:250px;box-sizing:border-box;border-radius:14px 14px 0 0;overflow:hidden;background:#fff;box-shadow:0 -4px 16px rgba(11,18,32,.12);position:relative;margin-bottom:-1px}
 .rl-chip-l{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;border-left:5px solid #FFC400}
-.rl-chip-l small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4B5565;line-height:1.1;width:58px}
-.rl-chip-l b{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#0B1220;line-height:1}
-.rl-chip-r{display:flex;align-items:center;padding:0 12px;background:#0B1220;color:#FFC400;font:700 11px/1.2 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.rl-chip-l small{font-size:10px;font-weight:700;letter-spacing:0;color:#4B5565;line-height:1.1;width:58px}
+.rl-chip-l b{font:700 26px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#0B1220;line-height:1}
+.rl-chip-r{display:flex;align-items:center;padding:0 12px;background:#0B1220;color:#FFC400;font:700 11px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:0;}
 .rl-bar{display:flex;border-radius:0 22px 22px 22px;overflow:hidden;box-shadow:0 18px 40px rgba(11,18,32,.22);background:#0B1220;color:#fff;transition:background .25s}
 .rl-bar .rl-tabs{flex:0 0 230px;display:flex;flex-direction:column;background:#060B14;padding:0}
 .rl-bar .rl-tab{height:auto;flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:18px 18px;border:0;border-radius:0;background:transparent;color:#C3CAD6;font:inherit;cursor:pointer;border-left:5px solid transparent;letter-spacing:0}
-.rl-bar .rl-tab b{display:block;font:700 17px 'Space Grotesk',sans-serif;color:inherit}
+.rl-bar .rl-tab b{display:block;font:700 17px 'Bricolage Grotesque',sans-serif;color:inherit}
 .rl-bar .rl-tab small{display:block;margin-top:2px;font-size:12px;font-weight:500;opacity:.75}
-.rl-ti{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);font:700 16px 'Space Grotesk',sans-serif}
+.rl-ti{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);font:700 16px 'Bricolage Grotesque',sans-serif}
 .rl-bar .rl-tab:hover{background:rgba(255,196,0,.14);color:#fff;border-color:transparent}
 .rl-bar .rl-tab.on{background:#0B1220;color:#FFC400;border-left-color:#FFC400}
 .rl-bar .rl-tab.on .rl-ti{background:#FFC400;color:#0B1220}
 .rl-panel{flex:1;min-width:0;padding:28px 32px 30px;box-sizing:border-box}
-.rl-ph h2{margin:0;font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.rl-ph h2{margin:0;font:700 24px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
 .rl-ph p{margin:4px 0 18px;font-size:14px;color:#C3CAD6}
 .rl-bar[data-tab="o"]{background:#FFC400;color:#0B1220}
 .rl-bar[data-tab="o"] .rl-tabs{background:#0B1220}
@@ -140,15 +140,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-hero2::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
 .rl-hero2::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:0;border-top:4px dashed rgba(255,196,0,.55);pointer-events:none}
 .rl-hw{position:relative;max-width:1120px;margin:0 auto;padding:40px 24px 64px;text-align:center}
-.rl-eb2{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFC400}
-.rl-h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em}
-.rl-h1s{margin:10px 0 28px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,30px);color:#9AA6BA}
+.rl-eb2{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:0;color:#FFC400}
+.rl-h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em}
+.rl-h1s{margin:10px 0 28px;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,30px);color:#9AA6BA}
 .rl-h1s em{font-style:normal;color:#FFC400}
 .rl-bar{display:flex;text-align:left;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1);background:rgba(15,24,44,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;transition:background .25s;overflow:visible}
 .rl-bar .rl-tabs{flex:0 0 190px;display:flex;flex-direction:column;background:rgba(6,11,20,.8);border-radius:22px 0 0 22px;padding:0}
 .rl-bar .rl-tab{height:auto;flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:16px 14px;border:0;border-radius:0;background:transparent;color:#C3CAD6;font:inherit;cursor:pointer;border-left:5px solid transparent}
 .rl-bar .rl-tab:first-child{border-top-left-radius:22px}.rl-bar .rl-tab:last-child{border-bottom-left-radius:22px}
-.rl-bar .rl-tab b{display:block;font:700 16px 'Space Grotesk',sans-serif;color:inherit}
+.rl-bar .rl-tab b{display:block;font:700 16px 'Bricolage Grotesque',sans-serif;color:inherit}
 .rl-bar .rl-tab small{display:block;margin-top:2px;font-size:12px;font-weight:500;opacity:.75}
 .rl-bar[data-tab="o"]{background:#FFC400;color:#0B1220;-webkit-backdrop-filter:none;backdrop-filter:none}
 .rl-panel{flex:1;min-width:0;padding:18px;box-sizing:border-box}
@@ -162,7 +162,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-bar .rl-dd-btn{height:48px;border-radius:12px;background:#fff}
 .rl-res{background:#fff;color:#0B1220;border-radius:14px;padding:12px 14px 12px}
 .rl-rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}
-.rl-rh b{font:700 15px 'Space Grotesk',sans-serif}.rl-rh span{color:#6B7280;font-size:12px;text-align:right}
+.rl-rh b{font:700 15px 'Bricolage Grotesque',sans-serif}.rl-rh span{color:#6B7280;font-size:12px;text-align:right}
 .rl-track{position:relative;height:34px;margin:8px 0 4px;background:#F1F2F4;border-radius:10px;overflow:hidden}
 .rl-track::before{content:"";position:absolute;left:10px;right:10px;top:50%;border-top:3px dotted #C9CED6;transform:translateY(-50%)}
 .rl-fill{position:absolute;left:10px;top:50%;height:4px;margin-top:-2px;width:0;border-radius:3px;background:#FFC400}
@@ -170,10 +170,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-car svg{display:block;width:100%;height:auto}
 .rl-price{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .rl-price small{font-size:14px;color:#6B7280}
-.rl-price b{font:700 36px 'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.1}
+.rl-price b{font:700 36px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;line-height:1.1}
 .rl-meta{margin:2px 0 0;font-size:12px;color:#6B7280}
-.rl-sum{margin:0;grid-column:1/-1;font:600 15px 'Space Grotesk',sans-serif;background:rgba(11,18,32,.08);border-radius:10px;padding:11px 14px}
-.rl-go{height:50px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FFC400;color:#0B1220;font-weight:700;font-size:15px;border-radius:12px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none!important}
+.rl-sum{margin:0;grid-column:1/-1;font:600 15px 'Bricolage Grotesque',sans-serif;background:rgba(11,18,32,.08);border-radius:10px;padding:11px 14px}
+.rl-go{height:50px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FFC400;color:#0B1220;font-weight:700;font-size:15px;border-radius:12px;letter-spacing:0;text-decoration:none!important}
 .rl-go:hover{background:#FFD43B;color:#0B1220}
 .rl-bar[data-tab="o"] a.rl-go{grid-column:1/-1;background:#0B1220!important;color:#fff!important}
 .rl-mapcol{position:relative;min-height:340px;border-radius:14px;overflow:hidden;isolation:isolate;background:#E8ECF1}
@@ -183,16 +183,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-pa,.rl-pb{position:absolute;white-space:nowrap}
 .rl-pa i,.rl-pb i{display:block;width:14px;height:14px;border-radius:50%;box-sizing:border-box;margin:-7px 0 0 -7px}
 .rl-pa i{background:#fff;border:3px solid #0B1220}.rl-pb i{background:#0B1220;border:3px solid #fff;box-shadow:0 0 0 1px #0B1220}
-.rl-pa em,.rl-pb em{position:absolute;left:10px;top:-9px;font:600 12px 'Inter',sans-serif;font-style:normal;color:#0B1220;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.rl-pa em,.rl-pb em{position:absolute;left:10px;top:-9px;font:600 12px 'Figtree',sans-serif;font-style:normal;color:#0B1220;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .rl-trust{margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:14px;color:#C3CAD6}
 .rl-trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC400;margin-right:8px}
 .rl-prom{background:#0E1A30;color:#fff}
 .rl-pw{max-width:1120px;margin:0 auto;padding:36px 24px 84px}
-.rl-pw h2{margin:0 0 22px;text-align:center;font:600 22px 'Space Grotesk',sans-serif;color:#E6EAF1}
+.rl-pw h2{margin:0 0 22px;text-align:center;font:600 22px 'Bricolage Grotesque',sans-serif;color:#E6EAF1}
 .rl-pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .rl-pc{position:relative;overflow:hidden;border-radius:16px;padding:20px 20px 52px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .2s,box-shadow .2s}
 .rl-pc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,196,0,.55)}
-.rl-pc h3{margin:12px 0 4px;font:700 17px 'Space Grotesk',sans-serif}
+.rl-pc h3{margin:12px 0 4px;font:700 17px 'Bricolage Grotesque',sans-serif}
 .rl-pc p{margin:0;font-size:14px;line-height:1.45;color:#B8C1D1}
 .rl-pcar{position:absolute;left:-60px;bottom:10px;width:48px;color:#fff;opacity:0;transition:left .9s ease,opacity .3s}
 .rl-pcar svg{display:block;width:100%;height:auto}
@@ -225,11 +225,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-h1s em{color:#fff;border-bottom:3px solid #FFC400;padding-bottom:2px}
 .rl-bar{flex-direction:column;align-items:stretch;border-radius:24px}
 .rl-seg{align-self:center;display:flex;gap:4px;margin:16px auto 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.rl-sg{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;border-radius:999px;padding:8px 20px 8px 8px;background:transparent;color:#C3CAD6;font:700 15px 'Space Grotesk',sans-serif;transition:background .2s,color .2s}
+.rl-sg{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;border-radius:999px;padding:8px 20px 8px 8px;background:transparent;color:#C3CAD6;font:700 15px 'Bricolage Grotesque',sans-serif;transition:background .2s,color .2s}
 .rl-sg b{font:inherit}.rl-sg small{display:none}
 .rl-sg:hover{color:#fff;background:rgba(255,255,255,.08)}
 .rl-sg.on{background:#FFC400;color:#0B1220;box-shadow:0 4px 14px rgba(255,196,0,.35)}
-.rl-sgi{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);font:700 14px 'Space Grotesk',sans-serif}
+.rl-sgi{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);font:700 14px 'Bricolage Grotesque',sans-serif}
 .rl-sg.on .rl-sgi{background:#0B1220;color:#FFC400}
 .rl-bar[data-tab="o"] .rl-seg{background:rgba(11,18,32,.12);box-shadow:inset 0 0 0 1px rgba(11,18,32,.1)}
 .rl-bar[data-tab="o"] .rl-sg{color:#0B1220}
@@ -284,7 +284,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 <script type="text/template" id="tpl">
 
 
-<div style="width:100%;background:#F6F5F0;font-family:'Inter',system-ui,sans-serif;color:#0B1220">
+<div style="width:100%;background:#F6F5F0;font-family:'Figtree',system-ui,sans-serif;color:#0B1220">
 
   <!-- OFFER STRIP -->
   <div id="rl-offer" data-keep class="rl-offer" role="region" aria-label="Christmas offer">
@@ -317,7 +317,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
     
     
     <div class="rl-hw">
-      <p class="rl-eb2">Vehicle delivery across Europe</p>
       <h1 class="rl-h1">Your partner for vehicle delivery</h1>
       <p class="rl-h1s">Door to door, in Finland and <em>across Europe</em></p>
 
@@ -364,13 +363,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   <section style="background:#FFFFFF;border-top:1px solid #DAD7CB;border-bottom:1px solid #DAD7CB;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:1"><div class="rl-estroad" aria-hidden="true"><div class="rl-estcar"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 19c0-3.200 1.200-4.600 4.200-5.400l8.300-1.600 7.400-6.600c1.200-1 2.700-1.400 4.400-1.400h13.600c3 0 5.200 1 7.200 3.600l4.300 3.800c3.300.6 5.800 1 6.800 3.200V19z" fill="currentColor"/><circle cx="17" cy="20" r="5" fill="currentColor" stroke="#0B1220" stroke-width="2"/><circle cx="48" cy="20" r="5" fill="currentColor" stroke="#0B1220" stroke-width="2"/></svg></div></div>
     <div style="max-width:1200px;margin:0 auto;padding:116px 24px 80px;display:flex;flex-wrap:wrap;gap:56px">
       <div style="flex:1 1 440px;min-width:0">
-        <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">Delivery estimator</p>
-        <h2 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What will delivery to your home cost?</h2>
+        <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Delivery estimator</p>
+        <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What will delivery to your home cost?</h2>
         <p style="margin:0 0 32px;font-size:17px;line-height:1.6;color:#4B5565">Slide to the distance between the seller and your door and pick the vehicle type. You get a fixed price, not a range.</p>
 
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
           <label for="c-km" style="font-weight:600;font-size:16px">Distance to your home (km)</label>
-          <output style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px">{{kmLabel}}</output>
+          <output style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px">{{kmLabel}}</output>
         </div>
         <input id="c-km" type="range" min="100" max="4000" step="50" value="{{km}}" onChange="{{setKm}}" style="width:100%;height:32px;margin:0 0 24px;accent-color:#0B1220">
 
@@ -386,12 +385,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
       <div style="flex:1 1 380px;min-width:0;background:#0B1220;color:#FFFFFF;border-radius:16px;padding:36px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;justify-content:center">
         <div>
           <p style="margin:0 0 6px;font-size:15px;color:#C3CAD6">Estimated delivery price</p>
-          <p style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;letter-spacing:-0.03em;color:{{accent}}">€{{price}}</p>
+          <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:52px;letter-spacing:-0.03em;color:{{accent}}">€{{price}}</p>
         </div>
         <div style="height:1px;background:#2A3548"></div>
         <div>
           <p style="margin:0 0 6px;font-size:15px;color:#C3CAD6">Estimated delivery time</p>
-          <p style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">{{days}}</p>
+          <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">{{days}}</p>
         </div>
         <a href="#order" style="display:flex;align-items:center;justify-content:center;height:52px;background:{{accent}};color:#0B1220;font-weight:700;font-size:17px;border-radius:10px">Get a quote</a>
       </div>
@@ -400,15 +399,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- COVERAGE -->
   <section id="use-cases" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px">
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">How people use Rapid Lane</p>
-    <h2 style="margin:0 0 56px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Any vehicle, any country, delivered to your door.</h2>
+    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">How people use Rapid Lane</p>
+    <h2 style="margin:0 0 56px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Any vehicle, any country, delivered to your door.</h2>
 
     <sc-for list="{{useCases}}" as="uc" hint-placeholder-count="3">
       <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-bottom:64px;flex-direction:{{uc.dir}}">
         <img src="{{uc.img}}" alt="{{uc.alt}}" style="flex:1 1 380px;min-width:0;height:300px;object-fit:cover;object-position:{{uc.pos}};border-radius:16px;display:block;background:#E6E3D8">
         <div style="flex:1 1 380px;min-width:0">
-          <p style="margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#4B5565">{{uc.tag}}</p>
-          <h3 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.12;letter-spacing:-0.02em">{{uc.title}}</h3>
+          <p style="margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">{{uc.tag}}</p>
+          <h3 style="margin:0 0 14px;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;line-height:1.12;letter-spacing:-0.02em">{{uc.title}}</h3>
           <p style="margin:0;font-size:17px;line-height:1.6;color:#4B5565">{{uc.text}}</p>
           
         </div>
@@ -419,8 +418,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   <!-- ESTIMATOR -->
   <section id="coverage" style="max-width:1200px;margin:0 auto;padding:88px 24px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     <div style="flex:1 1 320px;min-width:0">
-      <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">Where you can order from</p>
-      <h2 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Order from anywhere in Europe.</h2>
+      <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Where you can order from</p>
+      <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Order from anywhere in Europe.</h2>
       <p style="margin:0 0 28px;font-size:17px;line-height:1.6;color:#4B5565">Pick up from dealers and private sellers in every highlighted country. Dots mark our main pickup hubs. Wherever the vehicle is, one driver brings it to your home address.</p>
       <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;font-weight:600">
         <span style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:14px;height:14px;border-radius:50%;background:{{accent}};border:2px solid #0B1220;flex:none"></span>Pickup hub</span>
@@ -432,8 +431,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- PRODUCT -->
   <section style="max-width:1200px;margin:0 auto;padding:88px 24px 40px">
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4B5565">Your order, in one place</p>
-    <h2 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Order it. Track it. Receive it.</h2>
+    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Your order, in one place</p>
+    <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Order it. Track it. Receive it.</h2>
     <p style="margin:0 0 48px;font-size:18px;line-height:1.6;color:#4B5565;max-width:640px">Pick your vehicle, set your delivery address and follow the journey from the seller’s gate to your driveway, all from one account.</p>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
       <sc-for list="{{features}}" as="f" hint-placeholder-count="3">
@@ -441,7 +440,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
           <div style="width:48px;height:48px;border-radius:12px;background:#0B1220;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"/></svg>
           </div>
-          <h3 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-0.015em">{{f.title}}</h3>
+          <h3 style="margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:-0.015em">{{f.title}}</h3>
           <p style="margin:0 0 22px;font-size:16px;line-height:1.6;color:#4B5565">{{f.text}}</p>
           <div style="height:180px;border-radius:10px;border:1px solid #DAD7CB;background:#F6F5F0;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;justify-content:center">
             <sc-if value="{{f.isOrder}}" hint-placeholder-val="{{ true }}">
@@ -465,7 +464,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- TESTIMONIALS -->
   <section style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
-    <h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What customers say</h2>
+    <h2 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What customers say</h2>
     <p style="margin:0 0 40px;font-size:18px;color:#4B5565">Sample reviews for this template. Replace them with real customer feedback before launch.</p>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
       <sc-for list="{{quotes}}" as="q" hint-placeholder-count="3">
@@ -483,7 +482,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   <!-- CASE STUDIES -->
   <section style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px">
-      <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Recent deliveries</h2>
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Recent deliveries</h2>
       <a href="#stories" style="font-weight:600;font-size:16px;text-decoration:underline;padding:10px 0">Browse all</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
@@ -491,7 +490,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
         <article style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;overflow:hidden">
           <img src="{{c.img}}" alt="{{c.alt}}" style="display:block;width:100%;height:200px;object-fit:cover;background:#E6E3D8">
           <div style="padding:24px">
-            <h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-size:22px">{{c.title}}</h3>
+            <h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">{{c.title}}</h3>
             <p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#4B5565">{{c.text}}</p>
             <a href="#stories" style="font-weight:600;text-decoration:underline;display:inline-block;padding:8px 0">Read more</a>
           </div>
@@ -502,12 +501,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- FAQ -->
   <section style="max-width:900px;margin:0 auto;padding:72px 24px 40px">
-    <h2 style="margin:0 0 32px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Questions, answered</h2>
+    <h2 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Questions, answered</h2>
     <div style="border-top:1px solid #DAD7CB">
       <sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
         <div style="border-bottom:1px solid #DAD7CB">
           <h3 style="margin:0">
-            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0;padding:16px 0;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:500;color:#0B1220;text-align:left;cursor:pointer">
+            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0;padding:16px 0;font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:500;color:#0B1220;text-align:left;cursor:pointer">
               <span>{{f.q}}</span>
               <span style="flex:none;font-size:28px;line-height:1;font-weight:400" aria-hidden="true">{{f.sign}}</span>
             </button>
@@ -522,21 +521,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- CONTACTS -->
   <section id="contact" style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
-    <h2 style="margin:0 0 32px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Talk to a person</h2>
+    <h2 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Talk to a person</h2>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
       <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#4B5565">Partnerships</p>
-        <h3 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:22px">Maria Koskinen</h3>
+        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Partnerships</p>
+        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Maria Koskinen</h3>
         <p style="margin:0;font-size:16px;line-height:1.8;color:#4B5565">+358 40 123 4567<br>maria.koskinen@rapidlane.example<br>linkedin.com/in/maria-koskinen</p>
       </div>
       <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#4B5565">Sales</p>
-        <h3 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:22px">Jonas Weber</h3>
+        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Sales</p>
+        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Jonas Weber</h3>
         <p style="margin:0;font-size:16px;line-height:1.8;color:#4B5565">+49 30 5555 0198<br>jonas.weber@rapidlane.example<br>linkedin.com/in/jonas-weber</p>
       </div>
       <div style="flex:1 1 280px;min-width:0;background:#0B1220;color:#FFFFFF;border-radius:16px;padding:28px">
-        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#C3CAD6">Existing customers</p>
-        <h3 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:22px">Support</h3>
+        <p style="margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#C3CAD6">Existing customers</p>
+        <h3 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">Support</h3>
         <p style="margin:0;font-size:16px;line-height:1.8;color:#C3CAD6">+358 9 000 0000<br>support@rapidlane.example<br>Mon to Fri, 8:00 to 18:00 EET</p>
       </div>
     </div>
@@ -545,7 +544,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   <!-- CLOSING CTA -->
   <section id="about" style="max-width:1200px;margin:0 auto;padding:56px 24px 88px">
     <div style="position:relative;overflow:hidden;background:#0B1220;color:#FFFFFF;border-radius:24px;padding:64px 40px;text-align:center">
-      <h2 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-0.03em">Ready to order your vehicle?</h2>
+      <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-0.03em">Ready to order your vehicle?</h2>
       <p style="margin:0 auto 32px;font-size:18px;line-height:1.55;color:#C3CAD6;max-width:520px">Tell us what you are buying and where you live. We will quote a fixed delivery price.</p>
       <a href="#order" style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 36px;background:{{accent}};color:#0B1220;font-weight:700;font-size:18px;border-radius:12px">Get a quote</a>
       <div aria-hidden="true" style="margin:48px auto 0;width:100%;max-width:520px;height:4px;background:repeating-linear-gradient(90deg,#FFC400 0px,#FFC400 26px,transparent 26px,transparent 48px)"></div>
@@ -561,15 +560,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
           <p style="margin:0;font-size:15px;line-height:1.6">Rapid Lane Oy<br>Mannerheimintie 12, 00100 Helsinki, Finland<br>VAT FI00000000</p>
         </div>
         <div style="flex:0 1 160px">
-          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF">Customers</h4>
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Customers</h4>
           <p style="margin:0;font-size:15px;line-height:2.1"><a href="#order">Get a quote</a><br><a href="#use-cases">Order a vehicle</a><br><a href="#login">Log in</a></p>
         </div>
         <div style="flex:0 1 160px">
-          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF">Drivers</h4>
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Drivers</h4>
           <p style="margin:0;font-size:15px;line-height:2.1"><a href="#drivers">Drive for us</a><br><a href="#drivers">Requirements</a><br><a href="#drivers">Download app</a></p>
         </div>
         <div style="flex:0 1 160px">
-          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF">Company</h4>
+          <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Company</h4>
           <p style="margin:0;font-size:15px;line-height:2.1"><a href="#about">About</a><br><a href="#contact">Contact</a><br><a href="#stories">Customer stories</a></p>
         </div>
       </div>
