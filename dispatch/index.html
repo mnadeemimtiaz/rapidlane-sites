@@ -941,7 +941,7 @@ DC.mount(Component, 'tpl', 'app');
     function step(ts){if(tok!==shipTok)return;var f=Math.max(0,(ts-t0)/dur)%1.2;if(f>1)f=1;var r=at(f);m.setLatLng(r.p);var el=m.getElement&&m.getElement();if(el){if(svg===CARSVG){var k2=r.k;var p0=map.latLngToContainerPoint(pts[k2-1]),p1=map.latLngToContainerPoint(pts[k2]);if(Math.abs(p1.x-p0.x)+Math.abs(p1.y-p0.y)>0.5){var ang=Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI;el.firstChild.style.transform='rotate('+ang.toFixed(0)+'deg)';}}else if(flip!==r.east){flip=r.east;el.classList.toggle('rl-flip',!r.east);}}requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
-  function halo(pts){L.polyline(pts,{color:'#fff',weight:8,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layer);}
+  function halo(pts){L.polyline(pts,{color:'#0B1220',weight:8,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layer);}
   function stroke(pts,col,w,extra){var o={color:col,weight:w,lineCap:'round',lineJoin:'round',interactive:false};for(var k in extra)o[k]=extra[k];return L.polyline(pts,o).addTo(layer);}
   function draw(a,b){
     var ferry=inFI(a)!==inFI(b),tok=++shipTok,sea=ferry?seaOf(a,b):null,legs;
@@ -956,22 +956,18 @@ DC.mount(Component, 'tpl', 'app');
       var km=null;
       if(ferry){
         halo(L1.pts);halo(L2.pts);
-        var l1=stroke(L1.pts,'#0B1220',3),l2=stroke(L2.pts,'#0B1220',3);
-        var sl=stroke(sea,'#1D6FD8',4,{dashArray:'1 9',smoothFactor:0});
+        var l1=stroke(L1.pts,'#FFC400',4),l2=stroke(L2.pts,'#FFC400',4);
+        stroke(sea,'#0B1220',8,{dashArray:'1 11',smoothFactor:0});var sl=stroke(sea,'#FFC400',5,{dashArray:'1 11',smoothFactor:0});
         marker(a,true);marker(b,false);
         all=L1.pts.concat(sea,L2.pts);
         drawIn(l1,900,0);drawIn(l2,900,2300);
         var sp=sl.getElement&&sl.getElement();if(sp&&!reduce){sp.style.opacity=0;sp.style.transition='opacity 900ms ease 600ms';void sp.getBoundingClientRect();sp.style.opacity=1;}
         var t0=performance.now()+600;
-        mover(L1.pts,CARSVG,34,8,4200,tok,t0);
-        mover(sea,CARSVG,34,8,9000,tok,t0);
-        mover(L2.pts,CARSVG,34,8,4200,tok,t0);
         if(L1.km!==null&&L2.km!==null)km=L1.km+L2.km+plen(sea);
       }else{
-        halo(L1.pts);var ln=stroke(L1.pts,'#0B1220',3);
+        halo(L1.pts);var ln=stroke(L1.pts,'#FFC400',4);
         marker(a,true);marker(b,false);all=L1.pts;
         drawIn(ln,3000,0);
-        mover(L1.pts,CARSVG,34,8,Math.max(5000,Math.min(9000,L1.pts.length*30)),tok,performance.now()+600);
         if(L1.km!==null)km=L1.km;
       }
       routePts=all;
