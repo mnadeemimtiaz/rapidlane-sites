@@ -278,6 +278,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-ferrylab{position:relative}
 .rl-ferrylab span{position:absolute;left:-46px;top:16px;white-space:nowrap;background:#fff;color:#1D6FD8;font:700 12px 'Figtree',sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(11,18,32,.25)}
 </style>
+<style>
+.rl-cust{max-width:1200px;margin:0 auto;padding:72px 0 24px;text-align:center}
+.rl-cust h2{margin:0 0 28px;padding:0 24px;font:700 clamp(26px,3.4vw,36px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.rl-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rl-mtrack{display:flex;gap:16px;list-style:none;margin:0;padding:6px 0;width:max-content;animation:rl-marq 38s linear infinite}
+.rl-marq:hover .rl-mtrack{animation-play-state:paused}
+.rl-mtrack li{flex:none;min-width:200px;height:84px;display:flex;align-items:center;justify-content:center;padding:0 28px;background:#fff;border:1px solid #DAD7CB;border-radius:16px;color:#2A3548;font:700 22px 'Bricolage Grotesque',sans-serif;white-space:nowrap}
+@keyframes rl-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rl-mtrack{animation:none}.rl-marq{overflow-x:auto}}
+.rl-drv{max-width:1200px;margin:0 auto;padding:72px 24px 24px}
+.rl-drv-in{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:#FFC400;color:#0B1220;border-radius:28px;padding:44px}
+.rl-drv-t{flex:1 1 380px;min-width:0}
+.rl-drv-t h2{margin:0 0 12px;font:700 clamp(30px,4vw,44px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em}
+.rl-drv-t p{margin:0 0 16px;font-size:17px;line-height:1.55;max-width:520px}
+.rl-drv-t ul{margin:0 0 24px;padding:0 0 0 20px;line-height:1.9;font-weight:500}
+.rl-drv-b{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;background:#0B1220;color:#fff;font-weight:700;text-decoration:none}
+.rl-drv-b:hover{background:#fff;color:#0B1220}
+.rl-drv-s{flex:1 1 300px;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.rl-drv-s li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.55);border-radius:14px;padding:14px 16px;font-weight:600}
+.rl-drv-s b{flex:none;width:32px;height:32px;border-radius:50%;background:#0B1220;color:#FFC400;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -302,7 +323,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 
   <!-- OFFER STRIP -->
   <div id="rl-offer" data-keep class="rl-offer" role="region" aria-label="Christmas offer">
-    <p><b>Christmas offer:</b> 15% off deliveries booked before 24 December. Use code <b>XMAS15</b>. <a href="#order" data-order>Get a quote &rarr;</a></p>
+    <p><b>Christmas offer:</b> 15% off deliveries booked before 24 December. Use code <b>XMAS15</b>.</p>
     <button type="button" aria-label="Dismiss offer" id="rl-offer-x">&times;</button>
   </div>
 
@@ -312,7 +333,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
       <a href="#top" aria-label="Rapid Lane home" style="display:flex;align-items:center"><img src="assets/rapidlane-logo-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:41px;width:auto"></a>
       <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-weight:500;font-size:16px">
         <a href="#use-cases" class="rl-nl">Order a vehicle</a>
-        <a href="#drivers" class="rl-nl">Drive for us</a>
+        <a href="drive.html" class="rl-nl">Drive for us</a>
         <a href="#about" class="rl-nl">About</a>
         <a href="#login" class="rl-nl">Log in</a>
         <a href="#order" class="rl-nl rl-nl-cta" style="background:{{accent}};color:#0B1220;font-weight:700;padding:12px 20px;border-radius:10px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Get a quote</a>
@@ -361,7 +382,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
           </div>
         </div>
       </div>
-      <p class="rl-trust"><span>Fixed price</span><span>Insured door to door</span><span>Live tracking</span></p>
     </div>
   </section>
 
@@ -406,7 +426,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
           <p style="margin:0 0 6px;font-size:15px;color:#C3CAD6">Estimated delivery time</p>
           <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">{{days}}</p>
         </div>
-        <a href="#order" style="display:flex;align-items:center;justify-content:center;height:52px;background:{{accent}};color:#0B1220;font-weight:700;font-size:17px;border-radius:10px">Get a quote</a>
+        
       </div>
     </div>
   </section>
@@ -463,7 +483,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
               <div style="height:38px;border-radius:8px;background:{{accent}};color:#0B1220;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">Get a fixed price</div>
             </sc-if>
             <sc-if value="{{f.isTrack}}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="0 0 300 140" role="img" aria-label="Route with live position" style="display:block;width:100%;height:auto"><path d="M24 112 C90 112 90 40 150 56 S240 30 276 28" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="24" cy="112" r="7" fill="#FFFFFF" stroke="#0B1220" stroke-width="2.5"/><circle cx="276" cy="28" r="7" fill="{{accent}}" stroke="#0B1220" stroke-width="2.5"/><rect x="132" y="42" width="36" height="22" rx="5" fill="#0B1220"/><circle cx="141" cy="68" r="4" fill="#0B1220"/><circle cx="159" cy="68" r="4" fill="#0B1220"/></svg>
+              <svg viewBox="0 0 300 140" role="img" aria-label="Route with live position" style="display:block;width:100%;height:auto"><path d="M24 112 C90 112 90 40 150 56 S240 30 276 28" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="24" cy="112" r="7" fill="#FFFFFF" stroke="#0B1220" stroke-width="2.5"/><circle cx="276" cy="28" r="7" fill="{{accent}}" stroke="#0B1220" stroke-width="2.5"/><circle cx="150" cy="56" r="9" fill="#0B1220"/><circle cx="150" cy="56" r="3.5" fill="#FFC400"/></svg>
             </sc-if>
             <sc-if value="{{f.isDoc}}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#0B1220"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</span>Pickup photos saved</div>
@@ -477,6 +497,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- TESTIMONIALS -->
+  <section id="customers" class="rl-cust" aria-labelledby="rl-ct">
+    <h2 id="rl-ct">Trusted by car dealers across Finland</h2>
+    <div class="rl-marq" role="region" aria-label="Customer logos"><ul class="rl-mtrack"><li><span style="font-weight:800;letter-spacing:-.02em">Rinta-Jouppi</span></li><li><span style="font-weight:800;letter-spacing:.04em;text-transform:uppercase">Kamux</span></li><li><span style="font-weight:700;font-style:italic;letter-spacing:-.01em">Saka</span></li><li><span style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">Veho</span></li><li><span style="font-weight:600">Autotalo Laakkonen</span></li><li><span style="font-weight:700;letter-spacing:-.02em">Vaihtoautokeskus</span></li><li><span style="font-weight:800;font-style:italic">Länsi-Auto</span></li><li><span style="font-weight:600;letter-spacing:.03em">Nordic Autohaus</span></li><li aria-hidden="true"><span style="font-weight:800;letter-spacing:-.02em">Rinta-Jouppi</span></li><li aria-hidden="true"><span style="font-weight:800;letter-spacing:.04em;text-transform:uppercase">Kamux</span></li><li aria-hidden="true"><span style="font-weight:700;font-style:italic;letter-spacing:-.01em">Saka</span></li><li aria-hidden="true"><span style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">Veho</span></li><li aria-hidden="true"><span style="font-weight:600">Autotalo Laakkonen</span></li><li aria-hidden="true"><span style="font-weight:700;letter-spacing:-.02em">Vaihtoautokeskus</span></li><li aria-hidden="true"><span style="font-weight:800;font-style:italic">Länsi-Auto</span></li><li aria-hidden="true"><span style="font-weight:600;letter-spacing:.03em">Nordic Autohaus</span></li></ul></div>
+  </section>
   <section style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
     <h2 style="margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">What customers say</h2>
     <p style="margin:0 0 40px;font-size:18px;color:#4B5565">Sample reviews for this template. Replace them with real customer feedback before launch.</p>
@@ -494,24 +518,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- CASE STUDIES -->
-  <section style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Recent deliveries</h2>
-      <a href="#stories" style="font-weight:600;font-size:16px;text-decoration:underline;padding:10px 0">Browse all</a>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:24px">
-      <sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
-        <article style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;overflow:hidden">
-          <img src="{{c.img}}" alt="{{c.alt}}" style="display:block;width:100%;height:200px;object-fit:cover;background:#E6E3D8">
-          <div style="padding:24px">
-            <h3 style="margin:0 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px">{{c.title}}</h3>
-            <p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#4B5565">{{c.text}}</p>
-            <a href="#stories" style="font-weight:600;text-decoration:underline;display:inline-block;padding:8px 0">Read more</a>
-          </div>
-        </article>
-      </sc-for>
-    </div>
-  </section>
+  
 
   <!-- FAQ -->
   <section style="max-width:900px;margin:0 auto;padding:72px 24px 40px">
@@ -534,6 +541,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- CONTACTS -->
+  <section class="rl-drv" aria-labelledby="rl-dt">
+    <div class="rl-drv-in">
+      <div class="rl-drv-t">
+        <h2 id="rl-dt">Drive with Rapid Lane</h2>
+        <p>Deliver cars to customers' doors and choose your own gigs. Work as an independent driving partner, from short city transfers to long trips across Europe.</p>
+        <ul><li>Pick the gigs and the days that suit you</li><li>Paid per delivery, every week</li><li>We handle customers, routes and paperwork</li></ul>
+        <a class="rl-drv-b" href="drive.html">Become a driving partner <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <ol class="rl-drv-s" aria-label="How to start"><li><b>1</b><span>Answer a few questions</span></li><li><b>2</b><span>Set up your business and insurance</span></li><li><b>3</b><span>Get your trade plates</span></li><li><b>4</b><span>Pick your first gig</span></li></ol>
+    </div>
+  </section>
   <section id="contact" style="max-width:1200px;margin:0 auto;padding:72px 24px 40px">
     <h2 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-0.025em">Talk to a person</h2>
     <div style="display:flex;flex-wrap:wrap;gap:24px">
@@ -556,14 +574,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 
   <!-- CLOSING CTA -->
-  <section id="about" style="max-width:1200px;margin:0 auto;padding:56px 24px 88px">
-    <div style="position:relative;overflow:hidden;background:#0B1220;color:#FFFFFF;border-radius:24px;padding:64px 40px;text-align:center">
-      <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-0.03em">Ready to order your vehicle?</h2>
-      <p style="margin:0 auto 32px;font-size:18px;line-height:1.55;color:#C3CAD6;max-width:520px">Tell us what you are buying and where you live. We will quote a fixed delivery price.</p>
-      <a href="#order" style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 36px;background:{{accent}};color:#0B1220;font-weight:700;font-size:18px;border-radius:12px">Get a quote</a>
-      <div aria-hidden="true" style="margin:48px auto 0;width:100%;max-width:520px;height:4px;background:repeating-linear-gradient(90deg,#FFC400 0px,#FFC400 26px,transparent 26px,transparent 48px)"></div>
-    </div>
-  </section>
+  
 
   <!-- FOOTER -->
   <footer id="drivers" style="background:#0B1220;color:#C3CAD6">
@@ -575,15 +586,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Customers</h4>
-          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#order">Get a quote</a><br><a href="#use-cases">Order a vehicle</a><br><a href="#login">Log in</a></p>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#use-cases">Order a vehicle</a><br><a href="#coverage">Where we deliver</a><br><a href="#login">Log in</a></p>
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Drivers</h4>
-          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#drivers">Drive for us</a><br><a href="#drivers">Requirements</a><br><a href="#drivers">Download app</a></p>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="drive.html">Become a driving partner</a><br><a href="drive.html#steps">How it works</a><br><a href="drive.html#apply">Apply now</a></p>
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Company</h4>
-          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#about">About</a><br><a href="#contact">Contact</a><br><a href="#stories">Customer stories</a></p>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#about">About</a><br><a href="#contact">Contact</a><br><a href="#customers">Our customers</a></p>
         </div>
       </div>
       <div style="margin-top:40px;padding-top:24px;border-top:1px solid #2A3548;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">

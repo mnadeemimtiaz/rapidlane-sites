@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive with Rapid Lane | Become a driving partner</title>
+<meta name="description" content="Deliver cars to customers across Finland and Europe. Choose your own gigs as a Rapid Lane driving partner.">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-v2.png">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F5F0;color:#0B1220;font-family:'Figtree',system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-.025em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hdr{background:#F6F5F0;border-bottom:1px solid #DAD7CB}
+.hdr .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.hdr nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:500}
+.nl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;transition:background .15s}
+.nl:hover{background:#FFC400}
+.nl.cta{background:#FFC400;font-weight:700;padding:0 20px;margin-left:8px}
+.nl.cta:hover{background:#0B1220;color:#FFC400}
+.hero{padding:72px 0 56px;text-align:center;background:radial-gradient(800px 380px at 85% -10%,rgba(255,196,0,.22),transparent 62%),linear-gradient(180deg,#F6F5F0,#EFEDE4)}
+.hero h1{font-size:clamp(36px,5.6vw,66px);line-height:1.03;font-weight:700}
+.hero p{max-width:640px;margin:16px auto 28px;font-size:19px;color:#4B5565}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 28px;border:0;border-radius:12px;background:#0B1220;color:#fff;font:700 17px 'Figtree',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFC400;color:#0B1220}
+.btn.y{background:#FFC400;color:#0B1220}.btn.y:hover{background:#0B1220;color:#FFC400}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:30px;color:#4B5565;font-size:15px}
+.facts span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC400;margin-right:8px}
+section.blk{padding:72px 0 8px}
+.blk h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:28px;text-align:center}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #DAD7CB;border-radius:18px;padding:24px}
+.card .n{width:38px;height:38px;border-radius:50%;background:#0B1220;color:#FFC400;display:flex;align-items:center;justify-content:center;font:700 17px 'Bricolage Grotesque',sans-serif;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{margin:0;color:#4B5565;font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.why .card{background:#0B1220;color:#fff;border:0}.why .card p{color:#B8C1D1}
+.req{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.req div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #DAD7CB;border-radius:14px;padding:16px 18px}
+.req b{flex:none;width:26px;height:26px;border-radius:50%;background:#FFC400;display:flex;align-items:center;justify-content:center;font-size:14px}
+#apply{padding:72px 0 88px}
+.form{max-width:680px;margin:0 auto;background:#0B1220;color:#fff;border-radius:26px;padding:34px;box-shadow:0 24px 50px rgba(11,18,32,.2)}
+.prog{height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:#FFC400;transition:width .35s}
+.qn{font-size:13px;color:#9AA6BA;margin-bottom:18px}
+.q h3{font-size:clamp(22px,3vw,28px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;font:600 16px 'Figtree',sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{background:rgba(255,196,0,.16);border-color:#FFC400}
+.opt.on{background:#FFC400;color:#0B1220;border-color:#FFC400}
+.fld{display:block;width:100%;height:52px;padding:0 16px;border:0;border-radius:12px;font:500 16px 'Figtree',sans-serif;margin-bottom:12px;background:#fff;color:#0B1220}
+.lab{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#C3CAD6}
+.row{display:flex;gap:10px;margin-top:22px}
+.back{background:transparent;color:#C3CAD6;border:1px solid rgba(255,255,255,.25)}
+.back:hover{background:rgba(255,255,255,.1);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C3CAD6;margin-top:6px}
+.err{color:#FFC400;font-size:14px;min-height:20px;margin-top:8px}
+.done{text-align:center;padding:14px 0}.done h3{font-size:30px;margin-bottom:10px}.done p{color:#C3CAD6;margin:0 auto 18px;max-width:460px}
+.ftr{background:#0B1220;color:#C3CAD6;font-size:14px}
+.ftr .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a href="index.html" aria-label="Rapid Lane home"><img src="assets/rapidlane-logo-v2.png" alt="Rapid Lane" width="182" height="41" style="display:block;height:41px;width:auto"></a>
+  <nav aria-label="Main"><a class="nl" href="index.html#use-cases">Order a vehicle</a><a class="nl" href="drive.html" style="background:#FFC400">Drive for us</a><a class="nl" href="index.html#about">About</a><a class="nl cta" href="#apply">Apply now</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Drive cars. Choose your own gigs.</h1>
+  <p>Join Rapid Lane as an independent driving partner. Deliver vehicles to customers across Finland and Europe, when and where it suits you.</p>
+  <a class="btn y" href="#apply">Become a driving partner <span aria-hidden="true">&rarr;</span></a>
+  <div class="facts"><span>You pick the gigs</span><span>Paid every week</span><span>Takes about 3 minutes to apply</span></div>
+</div></section>
+
+<section class="blk" id="steps"><div class="wrap">
+  <h2>Start in four steps</h2>
+  <div class="grid4">
+    <div class="card"><div class="n">1</div><h3>Answer a few questions</h3><p>Tell us where you live, your driving experience and when you are free.</p></div>
+    <div class="card"><div class="n">2</div><h3>Set up your business</h3><p>Driving partners work as sole traders. We point you to the right registration.</p></div>
+    <div class="card"><div class="n">3</div><h3>Insurance and trade plates</h3><p>Get your liability insurance and trade plates sorted. We guide you through it.</p></div>
+    <div class="card"><div class="n">4</div><h3>Pick your first gig</h3><p>Open the driver app, choose a delivery and drive.</p></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2>Why drive with us</h2>
+  <div class="why">
+    <div class="card"><h3>Your schedule</h3><p>Take one gig a week or one every day. There are no shifts and no minimums.</p></div>
+    <div class="card"><h3>Clear pay</h3><p>You see the price of every delivery before you accept it. Payouts go out weekly.</p></div>
+    <div class="card"><h3>Everything handled</h3><p>We take care of customers, routes and handover papers, so you only drive.</p></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2>What you need</h2>
+  <div class="req">
+    <div><b>&#10003;</b><span>A valid driving licence held for at least 12 months</span></div>
+    <div><b>&#10003;</b><span>A clean driving record</span></div>
+    <div><b>&#10003;</b><span>A smartphone for the driver app</span></div>
+    <div><b>&#10003;</b><span>A Finnish sole trader business ID, or willingness to register one</span></div>
+    <div><b>&#10003;</b><span>Living in a city or region where we offer gigs</span></div>
+  </div>
+</div></section>
+
+<section id="apply"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.8vw,42px);text-align:center;margin-bottom:28px">Apply to drive</h2>
+  <div class="form" id="form">
+    <div class="prog"><i id="bar"></i></div>
+    <div class="qn" id="qn"></div>
+    <div id="stage"></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="row" id="nav"><button class="btn back" id="bk" type="button">Back</button><button class="btn y" id="nx" type="button">Next</button></div>
+  </div>
+</div></section>
+
+<footer class="ftr"><div class="wrap"><span>&copy; 2026 Rapid Lane Oy. All rights reserved.</span><span><a href="index.html">Back to rapidlane.com</a></span></div></footer>
+
+<script>
+(function(){
+  var ans={};
+  var Q=[
+    {k:'city',t:'In which city are you based?',type:'choice',o:['Helsinki','Espoo','Tampere','Turku','Oulu','Jyväskylä','Another city in Finland','Outside Finland']},
+    {k:'licence',t:'How long have you held your driving licence?',type:'choice',o:['Less than 12 months','1 to 3 years','3 to 10 years','More than 10 years']},
+    {k:'biz',t:'Do you have a sole trader business?',type:'choice',o:['Yes, I have a business ID','Not yet, but I will register one','I need help with this']},
+    {k:'plates',t:'Do you have trade plates?',type:'choice',o:['Yes','No, I need to apply','I am not sure']},
+    {k:'when',t:'When can you drive?',type:'choice',o:['Weekdays','Evenings and weekends','Any time','Only now and then']},
+    {k:'far',t:'How far are you willing to travel for a gig?',type:'choice',o:['In my city only','Within Finland','Across Europe too']},
+    {k:'contact',t:'How can we reach you?',type:'contact'}
+  ];
+  var i=0,stage=document.getElementById('stage'),err=document.getElementById('err');
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(){
+    var q=Q[i];err.textContent='';
+    document.getElementById('bar').style.width=((i)/Q.length*100)+'%';
+    document.getElementById('qn').textContent='Question '+(i+1)+' of '+Q.length;
+    document.getElementById('bk').style.visibility=i?'visible':'hidden';
+    document.getElementById('nx').textContent=i===Q.length-1?'Send application':'Next';
+    var h='<div class="q"><h3>'+esc(q.t)+'</h3>';
+    if(q.type==='choice'){h+='<div class="opts">'+q.o.map(function(o){return '<button type="button" class="opt'+(ans[q.k]===o?' on':'')+'">'+esc(o)+'</button>';}).join('')+'</div>';}
+    else{h+='<label class="lab" for="f-name">Full name</label><input class="fld" id="f-name" autocomplete="name" value="'+esc(ans.name||'')+'">'
+      +'<label class="lab" for="f-phone">Phone</label><input class="fld" id="f-phone" type="tel" autocomplete="tel" value="'+esc(ans.phone||'')+'">'
+      +'<label class="lab" for="f-mail">Email</label><input class="fld" id="f-mail" type="email" autocomplete="email" value="'+esc(ans.mail||'')+'">'
+      +'<label class="chk"><input type="checkbox" id="f-ok"'+(ans.ok?' checked':'')+'><span>I agree that Rapid Lane may contact me about driving gigs.</span></label>';}
+    stage.innerHTML=h+'</div>';
+    Array.prototype.forEach.call(stage.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){ans[q.k]=b.textContent;go(1);});});
+  }
+  function go(d){
+    var q=Q[i];
+    if(d>0&&q.type==='contact'){
+      ans.name=document.getElementById('f-name').value.trim();ans.phone=document.getElementById('f-phone').value.trim();ans.mail=document.getElementById('f-mail').value.trim();ans.ok=document.getElementById('f-ok').checked;
+      if(!ans.name||!ans.phone||!/^\S+@\S+\.\S+$/.test(ans.mail)){err.textContent='Please fill in your name, phone and a valid email.';return;}
+      if(!ans.ok){err.textContent='Please tick the box so we can contact you.';return;}
+      finish();return;
+    }
+    if(d>0&&q.type==='choice'&&!ans[q.k]){err.textContent='Please choose an option.';return;}
+    i=Math.max(0,Math.min(Q.length-1,i+d));render();
+  }
+  function finish(){
+    document.getElementById('bar').style.width='100%';
+    document.getElementById('qn').textContent='';
+    document.getElementById('nav').style.display='none';
+    stage.innerHTML='<div class="done"><h3>Thank you, '+esc(ans.name.split(' ')[0])+'!</h3><p>We have received your application. A member of our driver team will contact you within a few days with the next steps.</p><a class="btn y" href="index.html">Back to the website</a></div>';
+    try{console.log('Driver application (demo, not sent):',ans);}catch(e){}
+  }
+  document.getElementById('bk').addEventListener('click',function(){go(-1);});
+  document.getElementById('nx').addEventListener('click',function(){go(1);});
+  render();
+})();
+</script>
+</body>
+</html>
