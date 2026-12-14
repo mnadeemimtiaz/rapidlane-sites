@@ -57,6 +57,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 svg text,.leaflet-container,.leaflet-container *{font-family:'Figtree',system-ui,sans-serif}
 button,input,select,textarea{font-family:inherit}
 .rl-ptxt,.rl-pc2 p{font-family:'Figtree',sans-serif}
+@keyframes rlflow{to{stroke-dashoffset:-26}}
+@keyframes rlflow2{to{stroke-dashoffset:-12}}
+.rl-flow{animation:rlflow .8s linear infinite}
+.rl-flow2{animation:rlflow2 .6s linear infinite}
+@media(prefers-reduced-motion:reduce){.rl-flow,.rl-flow2{animation:none}}
 </style>
 <style>
 .rl-dd{position:relative;width:100%}
@@ -943,6 +948,7 @@ DC.mount(Component, 'tpl', 'app');
   }
   function halo(pts){L.polyline(pts,{color:'#0B1220',weight:8,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layer);}
   function stroke(pts,col,w,extra){var o={color:col,weight:w,lineCap:'round',lineJoin:'round',interactive:false};for(var k in extra)o[k]=extra[k];return L.polyline(pts,o).addTo(layer);}
+  function flow(pts,delay){var f=stroke(pts,'#0B1220',2,{dashArray:'9 17',className:'rl-flow',smoothFactor:0});var e=f.getElement&&f.getElement();if(e&&!reduce){e.style.opacity=0;e.style.transition='opacity 500ms ease '+delay+'ms';void e.getBoundingClientRect();e.style.opacity=1;}return f;}
   function draw(a,b){
     var ferry=inFI(a)!==inFI(b),tok=++shipTok,sea=ferry?seaOf(a,b):null,legs;
     if(ferry){
@@ -957,17 +963,17 @@ DC.mount(Component, 'tpl', 'app');
       if(ferry){
         halo(L1.pts);halo(L2.pts);
         var l1=stroke(L1.pts,'#FFC400',4),l2=stroke(L2.pts,'#FFC400',4);
-        stroke(sea,'#0B1220',8,{dashArray:'1 11',smoothFactor:0});var sl=stroke(sea,'#FFC400',5,{dashArray:'1 11',smoothFactor:0});
+        stroke(sea,'#0B1220',8,{dashArray:'1 11',smoothFactor:0});var sl=stroke(sea,'#FFC400',5,{dashArray:'1 11',smoothFactor:0,className:'rl-flow2'});
         marker(a,true);marker(b,false);
         all=L1.pts.concat(sea,L2.pts);
-        drawIn(l1,900,0);drawIn(l2,900,2300);
+        drawIn(l1,900,0);drawIn(l2,900,2300);flow(L1.pts,1000);flow(L2.pts,3200);
         var sp=sl.getElement&&sl.getElement();if(sp&&!reduce){sp.style.opacity=0;sp.style.transition='opacity 900ms ease 600ms';void sp.getBoundingClientRect();sp.style.opacity=1;}
         var t0=performance.now()+600;
         if(L1.km!==null&&L2.km!==null)km=L1.km+L2.km+plen(sea);
       }else{
         halo(L1.pts);var ln=stroke(L1.pts,'#FFC400',4);
         marker(a,true);marker(b,false);all=L1.pts;
-        drawIn(ln,3000,0);
+        drawIn(ln,3000,0);flow(L1.pts,3100);
         if(L1.km!==null)km=L1.km;
       }
       routePts=all;
