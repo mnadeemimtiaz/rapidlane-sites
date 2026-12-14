@@ -28,13 +28,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-road{position:absolute;left:0;right:0;top:50%;width:100%;height:120px;margin-top:-10px;pointer-events:none}
 .rl-pg2{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .rl-pc2{position:relative;text-align:left;border-radius:22px;padding:30px 24px 26px;background:linear-gradient(165deg,#16233D,#0F1A30);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.rl-pc2:after{content:"";position:absolute;left:0;bottom:0;height:5px;width:36%;background:#FFC400;border-radius:0 5px 0 0;transition:width .35s}
+.rl-pc2:hover:after{width:100%}
 .rl-pc2:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px #FFC400,0 24px 50px rgba(0,0,0,.45),0 0 40px rgba(255,196,0,.18)}
 .rl-pn{position:absolute;right:14px;top:6px;font:800 72px/1 'Bricolage Grotesque',sans-serif;color:rgba(255,255,255,.06)}
 .rl-pi{width:68px;height:68px;border-radius:20px;background:#FFC400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(255,196,0,.35);transform:rotate(-6deg);transition:transform .25s}
 .rl-pc2:hover .rl-pi{transform:rotate(0) scale(1.06)}
 .rl-pc2 h3{margin:22px 0 6px;font:700 20px 'Bricolage Grotesque',sans-serif;color:#fff}
-.rl-pc2 p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#B8C1D1}
-.rl-pc2 em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;color:#FFC400;border:1px solid rgba(255,196,0,.45);border-radius:99px;padding:4px 12px}
+.rl-pc2 p{margin:0 0 6px;font-size:15px;line-height:1.5;color:#B8C1D1}
+.rl-pc2 em.x{display:inline-block;font-style:normal;font-weight:700;font-size:13px;color:#FFC400;border:1px solid rgba(255,196,0,.45);border-radius:99px;padding:4px 12px}
 @media(max-width:900px){.rl-pg2{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.rl-pg2{grid-template-columns:1fr}}
 /* contact */
@@ -430,7 +432,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
       <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;font-weight:500;font-size:16px">
         <a href="#order" class="rl-nl">Order a vehicle</a>
         <a href="drive.html" class="rl-nl">Drive for us</a>
-        <a href="#about" class="rl-nl">About</a>
+        <a href="#customers" class="rl-nl">About</a>
         <a href="login.html" class="rl-nl">Log in</a>
         <a href="#order" class="rl-nl rl-nl-cta" style="background:{{accent}};color:#0B1220;font-weight:700;padding:12px 20px;border-radius:10px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Get a quote</a>
       </nav>
@@ -449,7 +451,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
     
     <div class="rl-hw">
       <h1 class="rl-h1">Your partner for vehicle delivery</h1>
-      <p class="rl-h1s">Door to door, in Finland and <em>across Europe</em></p>
+      <p class="rl-h1s">Door to door, in Finland and </p>
 
       <div id="order" class="rl-bar" data-tab="e">
         <div class="rl-seg" role="tablist" aria-orientation="vertical" aria-label="Quote or order">
@@ -520,7 +522,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
         <figure style="flex:1 1 300px;min-width:0;margin:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
           <div aria-hidden="true" style="color:#FFC400;font-size:20px;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;font-size:18px;line-height:1.55">{{q.text}}</blockquote>
           <figcaption style="display:flex;align-items:center;gap:14px">
-            <img src="{{q.img}}" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #FFC400">
+            <img src="{{q.photo}}" data-f="{{q.img}}" onerror="this.onerror=null;this.src=this.dataset.f" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #FFC400">
             <div style="font-size:15px;line-height:1.4"><strong>{{q.name}}</strong><br><span style="color:#4B5565">{{q.role}}</span></div>
           </figcaption>
         </figure>
@@ -529,7 +531,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   </section>
 <section class="rl-prom2" aria-labelledby="rl-pt">
     <div class="rl-pw2"><h2 id="rl-pt">Promises we keep</h2><p class="rl-ps">Four things you can count on, on every delivery.</p><svg class="rl-road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 10 300 110 520 60 S900 10 1200 60" fill="none" stroke="#FFC400" stroke-width="3" stroke-dasharray="3 16" stroke-linecap="round" opacity=".55"/></svg>
-      <div class="rl-pg2"><div class="rl-pc2"><span class="rl-pn">01</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6zM12 15v2"/></svg></div><h3>Fixed price upfront</h3><p>No extra fees on the way.</p><em>€ locked in</em></div><div class="rl-pc2"><span class="rl-pn">02</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg></div><h3>Know where your car is</h3><p>Live location and photos on your phone.</p><em>Live tracking</em></div><div class="rl-pc2"><span class="rl-pn">03</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg></div><h3>Insured door to door</h3><p>Covered from pickup to handover.</p><em>Fully covered</em></div><div class="rl-pc2"><span class="rl-pn">04</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg></div><h3>Europe and back</h3><p>Nordics and Central Europe.</p><em>30+ countries</em></div></div></div>
+      <div class="rl-pg2"><div class="rl-pc2"><span class="rl-pn">01</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6zM12 15v2"/></svg></div><h3>Fixed price upfront</h3><p>No extra fees on the way.</p></div><div class="rl-pc2"><span class="rl-pn">02</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11zM12 12.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg></div><h3>Know where your car is</h3><p>Live location and photos on your phone.</p></div><div class="rl-pc2"><span class="rl-pn">03</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg></div><h3>Insured door to door</h3><p>Covered from pickup to handover.</p></div><div class="rl-pc2"><span class="rl-pn">04</span><div class="rl-pi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9S14.500 18.400 12 21c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg></div><h3>Europe and back</h3><p>Nordics and Central Europe.</p></div></div></div>
   </section>
 
   <!-- USE CASES -->
@@ -542,37 +544,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
   
 
   <!-- PRODUCT -->
-  <section style="max-width:1200px;margin:0 auto;padding:88px 24px 40px">
-    <p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0;color:#4B5565">Your order, in one place</p>
-    <h2 style="margin:0 0 16px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;max-width:720px">Order it. Track it. Receive it.</h2>
-    <p style="margin:0 0 48px;font-size:18px;line-height:1.6;color:#4B5565;max-width:640px">Pick your vehicle, set your delivery address and follow the journey from the seller’s gate to your driveway, all from one account.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:24px">
-      <sc-for list="{{features}}" as="f" hint-placeholder-count="3">
-        <div style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #DAD7CB;border-radius:16px;padding:28px;box-sizing:border-box">
-          <div style="width:48px;height:48px;border-radius:12px;background:#0B1220;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"/></svg>
-          </div>
-          <h3 style="margin:0 0 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:-0.015em">{{f.title}}</h3>
-          <p style="margin:0 0 22px;font-size:16px;line-height:1.6;color:#4B5565">{{f.text}}</p>
-          <div style="height:180px;border-radius:10px;border:1px solid #DAD7CB;background:#F6F5F0;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;justify-content:center">
-            <sc-if value="{{f.isOrder}}" hint-placeholder-val="{{ true }}">
-              <div style="height:34px;border-radius:8px;background:#FFFFFF;border:1px solid #DAD7CB;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4B5565">From: Milan, Italy</div>
-              <div style="height:34px;border-radius:8px;background:#FFFFFF;border:1px solid #DAD7CB;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4B5565">To: Helsinki, Finland</div>
-              <div style="height:38px;border-radius:8px;background:{{accent}};color:#0B1220;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">Get a fixed price</div>
-            </sc-if>
-            <sc-if value="{{f.isTrack}}" hint-placeholder-val="{{ false }}">
-              <svg viewBox="0 0 300 140" role="img" aria-label="Route with live position" style="display:block;width:100%;height:auto"><path d="M24 112 C90 112 90 40 150 56 S240 30 276 28" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="24" cy="112" r="7" fill="#FFFFFF" stroke="#0B1220" stroke-width="2.5"/><circle cx="276" cy="28" r="7" fill="{{accent}}" stroke="#0B1220" stroke-width="2.5"/><circle cx="150" cy="56" r="9" fill="#0B1220"/><circle cx="150" cy="56" r="3.5" fill="#FFC400"/></svg>
-            </sc-if>
-            <sc-if value="{{f.isDoc}}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#0B1220"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</span>Pickup photos saved</div>
-              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#0B1220"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</span>Transport documents ready</div>
-              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#0B1220"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</span>Handover report signed</div>
-            </sc-if>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
+
 
   <!-- TESTIMONIALS -->
   
@@ -636,7 +608,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
         </div>
         <div style="flex:0 1 160px">
           <h4 style="margin:0 0 14px;font-size:14px;letter-spacing:0;color:#FFFFFF">Company</h4>
-          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#about">About</a><br><a href="#contact">Contact</a><br><a href="#customers">Our customers</a></p>
+          <p style="margin:0;font-size:15px;line-height:2.1"><a href="#customers">About</a><br><a href="#contact">Contact</a><br><a href="#customers">Our customers</a></p>
         </div>
       </div>
       <div style="margin-top:40px;padding-top:24px;border-top:1px solid #2A3548;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">
@@ -685,9 +657,9 @@ class Component extends DCLogic {
     features.forEach((f, i) => { f.isOrder = i === 0; f.isTrack = i === 1; f.isDoc = i === 2; });
 
     const quotes = [
-      { text: 'I ordered on Monday and the car was parked outside my house by Thursday. No paperwork stress.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23FFE08A%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%230B1220%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Anna Virtanen', role: 'Helsinki, Finland' },
-      { text: 'Fixed price, live tracking and a driver who called ahead. Exactly what I wanted.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23BFD3F2%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%232D4A8A%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%23222222%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Lukas Meyer', role: 'Stockholm, Sweden' },
-      { text: 'Buying abroad felt risky until Rapid Lane handled the whole delivery.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23F5C6B0%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%23B5470F%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23C98F66%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23C98F66%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', name: 'Sofia Almeida', role: 'Tallinn, Estonia' }
+      { text: 'I ordered on Monday and the car was parked outside my house by Thursday. No paperwork stress.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23FFE08A%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%230B1220%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23F1C9A5%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%235A3A22%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', photo: 'https://randomuser.me/api/portraits/women/44.jpg', name: 'Anna Virtanen', role: 'Helsinki, Finland' },
+      { text: 'Fixed price, live tracking and a driver who called ahead. Exactly what I wanted.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23BFD3F2%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%232D4A8A%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23E2B48C%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%23222222%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', photo: 'https://randomuser.me/api/portraits/men/32.jpg', name: 'Lukas Meyer', role: 'Stockholm, Sweden' },
+      { text: 'Buying abroad felt risky until Rapid Lane handled the whole delivery.', img: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20fill%3D%22%23F5C6B0%22%2F%3E%3Cpath%20d%3D%22M10%2072c2-15%2012-20%2026-20s24%205%2026%2020z%22%20fill%3D%22%23B5470F%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23C98F66%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2234%22%20rx%3D%2213%22%20ry%3D%2215%22%20fill%3D%22%23C98F66%22%2F%3E%3Cpath%20d%3D%22M20%2034c0-12%207-17%2016-17s16%205%2016%2017c-3-6-9-8-16-8s-13%202-16%208z%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%2232%22%20width%3D%226%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%231B1B1B%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%221.5%22%20fill%3D%22%230B1220%22%2F%3E%3Cpath%20d%3D%22M31%2042q5%204%2010%200%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E', photo: 'https://randomuser.me/api/portraits/women/68.jpg', name: 'Sofia Almeida', role: 'Tallinn, Estonia' }
     ];
 
     const cases = [
