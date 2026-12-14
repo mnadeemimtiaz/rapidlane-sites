@@ -396,6 +396,10 @@ button,input,select,textarea{font-family:inherit}
 .rl-chat-m{padding:22px 18px;color:#0B1220}
 .rl-chat-m b{display:block;font:700 20px 'Bricolage Grotesque',sans-serif;margin-bottom:6px}
 .rl-chat-m p{margin:0;color:#4B5565;font-size:15px;line-height:1.5}
+.rl-chat-hide{position:absolute;right:-6px;top:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;color:#0B1220;font-size:16px;line-height:20px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(11,18,32,.3);z-index:2;opacity:0;transition:opacity .15s}
+.rl-chat:hover .rl-chat-hide,.rl-chat-hide:focus{opacity:1}
+@media(hover:none){.rl-chat-hide{opacity:1}}
+.rl-chat.gone{display:none}
 @keyframes rlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .rl-chat.open{animation:none}
 .rl-chat-b{position:relative}
@@ -1081,9 +1085,10 @@ DC.mount(Component, 'tpl', 'app');
     <div class="rl-chat-h"><span><i></i>Agent offline</span><button type="button" id="rl-chat-x" aria-label="Close chat">&times;</button></div>
     <div class="rl-chat-m"><b>Connect to our agent</b><p>Live chat with our delivery team is on its way. For now, please use the contact details below.</p><span class="rl-chat-t">Agent offline · Coming soon</span></div>
   </div>
+  <button type="button" class="rl-chat-hide" id="rl-chat-hide" aria-label="Hide chat">&times;</button>
   <span class="rl-chat-s">Agent offline</span>
   <button type="button" class="rl-chat-b" id="rl-chat-b" aria-label="Chat with our agent"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.500l1.400-4.600A8 8 0 1 1 21 12z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01" stroke-width="2.600"/></svg></button>
 </div>
-<script>(function(){var c=document.getElementById('rl-chat');document.getElementById('rl-chat-b').addEventListener('click',function(){c.classList.toggle('open');});document.getElementById('rl-chat-x').addEventListener('click',function(){c.classList.remove('open');});})();</script>
+<script>(function(){var c=document.getElementById('rl-chat');document.getElementById('rl-chat-b').addEventListener('click',function(){c.classList.toggle('open');});document.getElementById('rl-chat-x').addEventListener('click',function(){c.classList.remove('open');});document.getElementById('rl-chat-hide').addEventListener('click',function(){c.classList.remove('open');c.classList.add('gone');try{sessionStorage.setItem('rl-chat-gone','1')}catch(e){}});try{if(sessionStorage.getItem('rl-chat-gone'))c.classList.add('gone')}catch(e){}})();</script>
 </body>
 </html>
