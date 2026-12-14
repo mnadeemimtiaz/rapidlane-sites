@@ -274,8 +274,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .rl-pc svg{stroke:#C99700}
 </style>
 <style>
-.rl-ship{filter:drop-shadow(0 3px 5px rgba(11,18,32,.35))}
-.rl-ship.rl-flip svg{transform:scaleX(-1)}
 </style>
 <style>
 .rl-cust{max-width:1200px;margin:0 auto;padding:72px 0 24px;text-align:center}
@@ -319,6 +317,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 #e-arc{transition:stroke-dasharray 1s ease}
 @media(max-width:820px){.rl-estp{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#e-needle,#e-arc{transition:none}}
+</style>
+<style>
+.rl-mv{filter:drop-shadow(0 2px 3px rgba(11,18,32,.4));color:#FFC400}
+.rl-mv svg{display:block;width:100%;height:100%}
+.rl-mv.rl-flip svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -883,57 +886,80 @@ DC.mount(Component, 'tpl', 'app');
     for(var i=0;i<=48;i++){var t=i/48,u=1-t;pts.push([u*u*a.lat+2*u*t*cx+t*t*b.lat,u*u*a.lon+2*u*t*cy+t*t*b.lon]);}
     return pts;
   }
-  var ship=null,shipTok=0,routePts=null;
-  var PORTS={trav:[53.96,10.87],hel:[60.17,24.95],sto:[59.33,18.07],tku:[60.44,22.22]};
-  var SEA={trav:[[53.96,10.87],[54.55,12.6],[55.4,15.4],[56.1,18.6],[58.35,20.6],[59.5,22.6],[59.95,24.2],[60.12,24.9]],
-           sto:[[59.33,18.07],[59.45,19.6],[59.85,21.0],[60.3,21.9],[60.44,22.22]]};
-  function ferryLegs(a,b){
-    var fa=inFI(a),x=fa?b:a,north=(x.lon>=16.5&&x.lat>=56.5),k=north?'sto':'trav';
-    var sea=SEA[k].map(function(p){return {lat:p[0],lon:p[1]};});
-    var pX=sea[0],pF=sea[sea.length-1];
-    if(fa)sea=sea.slice().reverse();
-    var first=fa?pF:pX,last=fa?pX:pF;
-    return {land1:arc2(a,first),sea:sea.map(function(p){return [p.lat,p.lon];}),land2:arc2(last,b),mid:sea[Math.floor(sea.length/2)]};
+  var shipTok=0,routePts=null;
+  var OSRM='https://router.project-osrm.org/route/v1/driving/';
+  var SEA={trav:[[53.96,10.87],[54.25,11.35],[54.75,12.45],[54.9,14.2],[54.85,14.95],[55.2,16.6],[55.9,18.4],[56.7,19.9],[57.7,20.5],[58.5,21.0],[59.4,22.0],[59.55,23.0],[59.75,24.0],[60.15,24.95]],
+           sto:[[59.35,18.10],[59.3,19.0],[59.5,19.9],[59.7,20.4],[59.95,21.4],[60.15,21.9],[60.44,22.22]]};
+  var CARSVG='<svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 19c0-3.200 1.200-4.600 4.200-5.400l8.300-1.600 7.400-6.600c1.200-1 2.700-1.400 4.400-1.400h13.600c3 0 5.200 1 7.200 3.600l4.300 3.800c3.300.6 5.800 1 6.800 3.200V19z" fill="currentColor"/><circle cx="17" cy="20" r="5" fill="currentColor" stroke="#0B1220" stroke-width="2"/><circle cx="48" cy="20" r="5" fill="currentColor" stroke="#0B1220" stroke-width="2"/></svg>';
+  var SHIPSVG='<svg viewBox="0 0 80 44" aria-hidden="true"><path d="M6 41q6-4 12 0t12 0 12 0 12 0 12 0" fill="none" stroke="#1D6FD8" stroke-width="2" stroke-linecap="round"/><path d="M4 28h72l-8 10H14z" fill="#FFC400" stroke="#0B1220" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="18" width="50" height="10" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="22" y="10" width="32" height="8" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="38" y="3" width="16" height="7" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="26" y="1" width="8" height="9" rx="1.5" fill="#0B1220"/><g fill="#0B1220"><circle cx="20" cy="23.5" r="1.8"/><circle cx="28" cy="23.5" r="1.8"/><circle cx="36" cy="23.5" r="1.8"/><circle cx="44" cy="23.5" r="1.8"/><circle cx="52" cy="23.5" r="1.8"/><circle cx="58" cy="23.5" r="1.8"/></g></svg>';
+  function seaOf(a,b){
+    var fa=inFI(a),x=fa?b:a,north=(x.lon>=16.5&&x.lat>=56.5),pts=SEA[north?'sto':'trav'].slice();
+    if(fa)pts.reverse();
+    return pts;
   }
-  function arc2(a,b){var m=(Math.abs(a.lat-b.lat)+Math.abs(a.lon-b.lon))<0.05?0:0.08;var mx=(a.lat+b.lat)/2,my=(a.lon+b.lon)/2,dx=b.lat-a.lat,dy=b.lon-a.lon,cx=mx-dy*m,cy=my+dx*m,pts=[];for(var i=0;i<=24;i++){var t=i/24,u=1-t;pts.push([u*u*a.lat+2*u*t*cx+t*t*b.lat,u*u*a.lon+2*u*t*cy+t*t*b.lon]);}return pts;}
+  function arc2(a,b){var m=0.08,mx=(a.lat+b.lat)/2,my=(a.lon+b.lon)/2,dx=b.lat-a.lat,dy=b.lon-a.lon,cx=mx-dy*m,cy=my+dx*m,pts=[];for(var i=0;i<=24;i++){var t=i/24,u=1-t;pts.push([u*u*a.lat+2*u*t*cx+t*t*b.lat,u*u*a.lon+2*u*t*cy+t*t*b.lon]);}return pts;}
+  // real road geometry from OSRM, with a curved fallback
+  function road(a,b){
+    var A=Array.isArray(a)?{lat:a[0],lon:a[1]}:a,B=Array.isArray(b)?{lat:b[0],lon:b[1]}:b;
+    if(hav(A,B)<3)return Promise.resolve({pts:[[A.lat,A.lon],[B.lat,B.lon]],km:0,real:true});
+    var ctl=('AbortController' in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},6000);
+    return fetch(OSRM+A.lon+','+A.lat+';'+B.lon+','+B.lat+'?overview=full&geometries=geojson',ctl?{signal:ctl.signal}:{})
+      .then(function(r){return r.json();})
+      .then(function(j){clearTimeout(to);var rt=j&&j.routes&&j.routes[0];if(!rt)throw 0;return {pts:rt.geometry.coordinates.map(function(c){return [c[1],c[0]];}),km:rt.distance/1000,real:true};})
+      .catch(function(){clearTimeout(to);return {pts:arc2(A,B),km:null,real:false};});
+  }
+  function plen(pts){var d=0;for(var i=1;i<pts.length;i++)d+=hav({lat:pts[i-1][0],lon:pts[i-1][1]},{lat:pts[i][0],lon:pts[i][1]});return d;}
   function drawIn(line,ms,delay){var p=line.getElement&&line.getElement();if(!p||!p.getTotalLength||reduce)return;var len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;void p.getBoundingClientRect();p.style.transition='stroke-dashoffset '+ms+'ms ease-in-out '+delay+'ms';p.style.strokeDashoffset=0;}
-  function sail(path,t0){
-    var tok=++shipTok;
-    var flip=path[path.length-1][1]<path[0][1];var icon=L.divIcon({className:'rl-ship'+(flip?' rl-flip':''),html:'<svg viewBox="0 0 80 44" width="64" height="35" aria-hidden="true"><path d="M6 41q6-4 12 0t12 0 12 0 12 0 12 0" fill="none" stroke="#1D6FD8" stroke-width="2" stroke-linecap="round"/><path d="M4 28h72l-8 10H14z" fill="#FFC400" stroke="#0B1220" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="18" width="50" height="10" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="22" y="10" width="32" height="8" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="38" y="3" width="16" height="7" rx="2" fill="#FFC400" stroke="#0B1220" stroke-width="2"/><rect x="26" y="1" width="8" height="9" rx="1.5" fill="#0B1220"/><g fill="#0B1220"><circle cx="20" cy="23.500" r="1.800"/><circle cx="28" cy="23.500" r="1.800"/><circle cx="36" cy="23.500" r="1.800"/><circle cx="44" cy="23.500" r="1.800"/><circle cx="52" cy="23.500" r="1.800"/><circle cx="58" cy="23.500" r="1.800"/></g></svg>',iconSize:[64,35],iconAnchor:[32,24]});
-    ship=L.marker(path[0],{icon:icon,interactive:false,keyboard:false,zIndexOffset:1000}).addTo(layer);
-    var n=path.length-1,dur=5200;
-    function at(t){var f=t*n,i=Math.min(n-1,Math.floor(f)),u=f-i;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}
-    if(reduce){ship.setLatLng(at(.5));return;}
-    ship.setLatLng(path[0]);
-    function step(ts){if(tok!==shipTok)return;var t=Math.max(0,(ts-t0)/dur);t=t%1.25;if(t>1)t=1;ship.setLatLng(at(t));requestAnimationFrame(step);}
+  // a small vehicle that travels along a polyline, looping slowly
+  function mover(pts,svg,w,h,dur,tok,t0){
+    if(pts.length<2)return;
+    var cum=[0];for(var i=1;i<pts.length;i++)cum.push(cum[i-1]+hav({lat:pts[i-1][0],lon:pts[i-1][1]},{lat:pts[i][0],lon:pts[i][1]}));
+    var tot=cum[cum.length-1]||1;
+    var icon=L.divIcon({className:'rl-mv',html:svg,iconSize:[w,h],iconAnchor:[w/2,h*0.7]});
+    var m=L.marker(pts[0],{icon:icon,interactive:false,keyboard:false,zIndexOffset:1000}).addTo(layer);
+    function at(f){var d=f*tot,k=1;while(k<cum.length-1&&cum[k]<d)k++;var u=(d-cum[k-1])/((cum[k]-cum[k-1])||1);return {p:[pts[k-1][0]+(pts[k][0]-pts[k-1][0])*u,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*u],east:pts[k][1]>=pts[k-1][1]};}
+    if(reduce){m.setLatLng(at(.5).p);return;}
+    var flip=null;
+    function step(ts){if(tok!==shipTok)return;var f=Math.max(0,(ts-t0)/dur)%1.2;if(f>1)f=1;var r=at(f);m.setLatLng(r.p);var el=m.getElement&&m.getElement();if(el&&flip!==r.east){flip=r.east;el.classList.toggle('rl-flip',!r.east);}requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
+  function halo(pts){L.polyline(pts,{color:'#fff',weight:8,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layer);}
+  function stroke(pts,col,w,extra){var o={color:col,weight:w,lineCap:'round',lineJoin:'round',interactive:false};for(var k in extra)o[k]=extra[k];return L.polyline(pts,o).addTo(layer);}
   function draw(a,b){
-    ensureMap().then(function(){
-      map.invalidateSize();layer.clearLayers();shipTok++;
-      var ferry=inFI(a)!==inFI(b),all;
+    var ferry=inFI(a)!==inFI(b),tok=++shipTok,sea=ferry?seaOf(a,b):null,legs;
+    if(ferry){
+      var first={lat:sea[0][0],lon:sea[0][1]},last={lat:sea[sea.length-1][0],lon:sea[sea.length-1][1]};
+      legs=Promise.all([road(a,first),road(last,b)]);
+    }else legs=Promise.all([road(a,b)]);
+    return Promise.all([ensureMap(),legs]).then(function(r){
+      if(tok!==shipTok)return null;
+      var L1=r[1][0],L2=r[1][1],all;
+      map.invalidateSize();layer.clearLayers();
+      var km=null;
       if(ferry){
-        var g=ferryLegs(a,b);
-        L.polyline(g.land1,{color:'#fff',weight:8,opacity:.95,lineCap:'round',interactive:false}).addTo(layer);
-        L.polyline(g.land2,{color:'#fff',weight:8,opacity:.95,lineCap:'round',interactive:false}).addTo(layer);
-        var l1=L.polyline(g.land1,{color:'#0B1220',weight:3,lineCap:'round',interactive:false}).addTo(layer);
-        var sea=L.polyline(g.sea,{color:'#1D6FD8',weight:4,dashArray:'1 9',lineCap:'round',interactive:false,smoothFactor:0}).addTo(layer);
-        var l2=L.polyline(g.land2,{color:'#0B1220',weight:3,lineCap:'round',interactive:false}).addTo(layer);
+        halo(L1.pts);halo(L2.pts);
+        var l1=stroke(L1.pts,'#0B1220',3),l2=stroke(L2.pts,'#0B1220',3);
+        var sl=stroke(sea,'#1D6FD8',4,{dashArray:'1 9',smoothFactor:0});
         marker(a,true);marker(b,false);
-        all=g.land1.concat(g.sea,g.land2);routePts=all;
-        map.fitBounds(L.latLngBounds(all),{padding:[50,50],maxZoom:7,animate:!reduce});
-        drawIn(l1,600,0);drawIn(l2,700,2300);
-        var sp=sea.getElement&&sea.getElement();if(sp&&!reduce){sp.style.opacity=0;sp.style.transition='opacity 900ms ease 500ms';void sp.getBoundingClientRect();sp.style.opacity=1;}
-        sail(g.sea,performance.now()+500);
+        all=L1.pts.concat(sea,L2.pts);
+        drawIn(l1,900,0);drawIn(l2,900,2300);
+        var sp=sl.getElement&&sl.getElement();if(sp&&!reduce){sp.style.opacity=0;sp.style.transition='opacity 900ms ease 600ms';void sp.getBoundingClientRect();sp.style.opacity=1;}
+        var t0=performance.now()+600;
+        mover(L1.pts,CARSVG,34,14,6500,tok,t0);
+        mover(sea,SHIPSVG,38,21,16000,tok,t0);
+        mover(L2.pts,CARSVG,34,14,6500,tok,t0);
+        if(L1.km!==null&&L2.km!==null)km=L1.km+L2.km+plen(sea);
       }else{
-        var pts=arc(a,b);routePts=pts;
-        L.polyline(pts,{color:'#fff',weight:8,opacity:.95,lineCap:'round',interactive:false}).addTo(layer);
-        var line=L.polyline(pts,{color:'#0B1220',weight:3,lineCap:'round',interactive:false}).addTo(layer);
-        marker(a,true);marker(b,false);
-        map.fitBounds(L.latLngBounds(pts),{padding:[60,60],maxZoom:7,animate:!reduce});
-        drawIn(line,3000,0);
+        halo(L1.pts);var ln=stroke(L1.pts,'#0B1220',3);
+        marker(a,true);marker(b,false);all=L1.pts;
+        drawIn(ln,3000,0);
+        mover(L1.pts,CARSVG,34,14,Math.max(9000,Math.min(18000,L1.pts.length*60)),tok,performance.now()+600);
+        if(L1.km!==null)km=L1.km;
       }
-    }).catch(function(){});
+      routePts=all;
+      map.fitBounds(L.latLngBounds(all),{padding:[50,50],maxZoom:7,animate:!reduce});
+      return km;
+    }).catch(function(){return null;});
   }
   function ready(a,b){
     $('rl-rt').textContent='Route ready';$('rl-rr').textContent=a.name+' → '+b.name;
@@ -947,9 +973,13 @@ DC.mount(Component, 'tpl', 'app');
     $('rl-rt').textContent='Calculating route…';$('rl-rr').textContent=a.name+' → '+b.name;
     $('rl-price').textContent='—';$('rl-meta').textContent='Checking roads, ferries and handover…';$('rl-mchip').hidden=true;
     setFill(0,0);
-    draw(a,b);
+    var rp=draw(a,b);
     later(function(){if(my===seq)setFill(1,3000);},80);
-    later(function(){if(my===seq)ready(a,b);},3200);
+    Promise.all([rp,new Promise(function(res){later(res,3200);})]).then(function(r){
+      if(my!==seq)return;var km=r[0];
+      if(km){cur.km=Math.max(10,Math.round(km/10)*10);cur.d=Math.max(1,Math.ceil(cur.km/650));cur.base=120+cur.km*0.38+(cur.ferry?60:0);}
+      ready(a,b);
+    });
   }
   document.addEventListener('rl-change',function(e){if(e.target===from||e.target===to)refresh();});
   if(nIn)nIn.addEventListener('input',function(){if(cur&&$('rl-rt').textContent==='Route ready'){$('rl-price').textContent='€'+fmt(price());}});
